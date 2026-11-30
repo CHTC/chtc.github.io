@@ -11067,7 +11067,7 @@ Source: https://chtc.cs.wisc.edu/uw-research-computing/form/
 
 # Request a CHTC Account
 
-### Who is eligible for a CHTC account?
+## Who is eligible for a CHTC account?
 
 To apply for a CHTC account, you must:
 
@@ -11075,7 +11075,21 @@ To apply for a CHTC account, you must:
 2.  Use CHTC resources _only_ for **research** or **approved courses**.
 3.  Have a **faculty sponsor**. This is typically the Principal Investigator (PI) of your research group or your course instructor.
 
-### External collaborators
+## Researchers
+
+Follow the instructions below if you are a UW-Madison researcher (undergraduate, graduate, postdoc, staff, and faculty).
+
+![Steps to access point](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/roadmap-path-to-access-point-opt-1200.WEBP)
+
+Process for requesting a CHTC account. If you are part of an new group, you will meet with a facilitator before your account is created.
+
+## Students in Courses
+
+If your instructor has already applied for CHTC class accounts, wait for an email from a facilitator or your instructor about login details.
+
+If your instructor has not applied for CHTC class accounts, but you would like to use CHTC resources for course work, **your instructor should email us at [chtc@cs.wisc.edu](mailto:chtc@cs.wisc.edu).**
+
+## External collaborators
 
 UW-Madison faculty members can sponsor accounts for external collaborators (including graduating students) for up to one year. Access may be renewed.
 
@@ -11083,9 +11097,45 @@ UW-Madison faculty members can sponsor accounts for external collaborators (incl
 
 [External collaborator request](https://uwmadison.co1.qualtrics.com/jfe/form/SV_5ja4JFDVf2UGs3Y)
 
-### Use CHTC for a course
+---
 
-Do you need computing for your class? We can provide class accounts and support your class with guest presentations. Instructors should [email us](mailto:chtc@cs.wisc.edu) to inquire about how we can support your class!
+Source: https://chtc.cs.wisc.edu/uw-research-computing/form-1-researcher/
+
+# For researchers
+
+## Researchers
+
+Follow the instructions below if you are a UW-Madison researcher (undergraduate, graduate, postdoc, staff, and faculty).
+
+![Steps to access point](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/roadmap-path-to-access-point-opt-1200.WEBP)
+
+Process for requesting a CHTC account. If you are part of an new group, you will meet with a facilitator before your account is created.
+
+---
+
+Source: https://chtc.cs.wisc.edu/uw-research-computing/form-2-student/
+
+# For students in courses
+
+## Students in Courses
+
+If your instructor has already applied for CHTC class accounts, wait for an email from a facilitator or your instructor about login details.
+
+If your instructor has not applied for CHTC class accounts, but you would like to use CHTC resources for course work, **your instructor should email us at [chtc@cs.wisc.edu](mailto:chtc@cs.wisc.edu).**
+
+---
+
+Source: https://chtc.cs.wisc.edu/uw-research-computing/form-3-external-collab/
+
+# For external collaborators
+
+## External collaborators
+
+UW-Madison faculty members can sponsor accounts for external collaborators (including graduating students) for up to one year. Access may be renewed.
+
+**Only the sponsoring faculty members** should fill out our external collaborator form:
+
+[External collaborator request](https://uwmadison.co1.qualtrics.com/jfe/form/SV_5ja4JFDVf2UGs3Y)
 
 ---
 
