@@ -400,13 +400,6 @@ Please use the access point specified in your welcome email.
 | --- |
 | `spark-login.chtc.wisc.edu` |
 
-### Related pages
-
--   [Automate CHTC log in](https://chtc.cs.wisc.edu/uw-research-computing/configure-ssh/)
--   [Connect to CHTC with VS Code](https://chtc.cs.wisc.edu/uw-research-computing/vs-code/)
--   [Basic shell commands](https://chtc.cs.wisc.edu/uw-research-computing/basic-shell-commands/)
--   [Transfer files to/from CHTC and your computer](https://chtc.cs.wisc.edu/uw-research-computing/transfer-files-computer/)
-
 ---
 
 Source: https://chtc.cs.wisc.edu/uw-research-computing/basic-shell-commands/
@@ -566,10 +559,8 @@ These commands display information about the execution points - machines that ex
 | running | A job state in which your job has matched to the execution point and is currently executing/running. |
 | submit file | A text-based file that tells HTCondor details about your job, including the commands to run, what files need to be transferred, where to save the outputs, and more. See the [job submission](https://chtc.cs.wisc.edu/uw-research-computing/htcondor-job-submission/). |
 
-### Related Pages
+### More resources
 
--   [Job submission](https://chtc.cs.wisc.edu/uw-research-computing/htcondor-job-submission/)
--   [Monitor your jobs](https://chtc.cs.wisc.edu/uw-research-computing/htc-monitor-jobs/)
 -   [HTCondor manual](https://htcondor.readthedocs.io/en/latest/)
 
 ---
@@ -747,10 +738,8 @@ _Note: While scaling up, we recommend reaching out to the [Research Computing Fa
 | running | Job has matched and is currently running. |
 | submit file | File specifying everything needed to run your job. |
 
-### Related Pages
+### More resources
 
--   [Practice: Submit HTC Jobs using HTCondor](https://chtc.cs.wisc.edu/uw-research-computing/htcondor-job-submission/)
--   [Monitor your jobs](https://chtc.cs.wisc.edu/uw-research-computing/htc-monitor-jobs/)
 -   [HTCondor manual - condor\_submit](https://htcondor.readthedocs.io/en/latest/man-pages/condor_submit.html)
 
 ---
@@ -966,10 +955,8 @@ Other IDE programs usually include an equivalent feature. There should be instru
 
 The facilitation team may be able to help you figure out the process, but keep in mind that we do not explicitly support these tools.
 
-### Related pages
+### More resources
 
--   [Log in to CHTC](https://chtc.cs.wisc.edu/uw-research-computing/connecting.md)
--   [Transfer Files between CHTC and your Computer](https://chtc.cs.wisc.edu/uw-research-computing/transfer-files-computer.md)
 -   [VS Code Remote SSH manual](https://code.visualstudio.com/docs/remote/ssh)
 
 ---
@@ -1450,11 +1437,8 @@ transfer_input_files = input.data
 queue state_dir matching state_*
 ```
 
-### Related pages
+### More resources
 
--   [Job submission basics](https://chtc.cs.wisc.edu/uw-research-computing/htcondor-job-submission/)
--   [Basic scripting and job submission with arguments](https://chtc.cs.wisc.edu/uw-research-computing/htc-basic-scripting/)
--   [Quick reference: Basic shell commands](https://chtc.cs.wisc.edu/uw-research-computing/basic-shell-commands/)
 -   [HTCondor manual: Submitting a Job](https://htcondor.readthedocs.io/en/latest/users-manual/submitting-a-job.html)
 
 ---
@@ -1731,12 +1715,6 @@ Your condor job is running with pid(s) 3406940.
 logout
 Connection to condor-job.e4031.chtc.wisc.edu closed.
 ```
-
-### Related pages
-
--   [Job submission basics](https://chtc.cs.wisc.edu/uw-research-computing/htcondor-job-submission/)
--   [Quick reference: HTCondor commands](https://chtc.cs.wisc.edu/uw-research-computing/htcondor-quick-ref/)
--   [Interactive GPU jobs](https://chtc.cs.wisc.edu/uw-research-computing/htc-interactive-gpu-jobs/)
 
 ---
 
@@ -2052,15 +2030,6 @@ executable = wrapper.sh
 arguments = $(data)
 ```
 
-### Next steps
-
-Practice with a more complex example, including submitting multiple jobs with different arguments: [Practice: Passing Arguments from the Submit File to the Executable Script](https://chtc.cs.wisc.edu/uw-research-computing/htc-passing-arguments/)
-
-### See also
-
--   [Submitting Multiple Jobs Using HTCondor](https://chtc.cs.wisc.edu/uw-research-computing/multiple-jobs/)
--   [Overview: How to Use Software](https://chtc.cs.wisc.edu/uw-research-computing/software-overview-htc/)
-
 ---
 
 Source: https://chtc.cs.wisc.edu/uw-research-computing/htc-passing-arguments/
@@ -2293,12 +2262,6 @@ In this exercise, we will obtain data for multiple countries between the years 2
 -   Custom variables can be created within the submit script and utilized in arguments with the `$(variable)` syntax.
 -   Wrapper scripts are useful for performing pre-/post- calculation commands or complex operations and can take and pass arguments.
 
-### Next steps
-
-In the next part of this guide, we will submit multiple jobs with different arguments with just one submit file.
-
-[Practice: Passing Multiple Arguments to Multiple Jobs with One Submit File](https://chtc.cs.wisc.edu/uw-research-computing/htc-passing-arguments-multiple/)
-
 ---
 
 Source: https://chtc.cs.wisc.edu/uw-research-computing/htc-passing-arguments-multiple/
@@ -2436,10 +2399,8 @@ Let’s say we want to perform our analysis on a few countries in the year 2024,
 -   The `queue` attribute can be used to submit multiple jobs from one submit file that pass various arguments.
 -   Wrapper scripts are useful for performing pre-/post- calculation commands or complex operations and can take and pass arguments.
 
-### See also
+### More resources
 
--   [Practice: Submit HTC Jobs using HTCondor](https://chtc.cs.wisc.edu/uw-research-computing/htcondor-job-submission/)
--   [Submitting Multiple Jobs Using HTCondor](https://chtc.cs.wisc.edu/uw-research-computing/multiple-jobs/)
 -   [HTCondor Docs: Submitting a Job](https://htcondor.readthedocs.io/en/latest/users-manual/submitting-a-job.html)
 
 ---
@@ -2564,12 +2525,6 @@ transfer_input_files = osdf:///chtc/staging/u/username/filename.tar.gz?pack=auto
 This feature is only availble for Pelican-based plugins (`osdf://`, `pelican://`) and is not available for `file://` or normal file transfers. This feature is also not recommended for compressed files larger than 30 GB.
 
 Read more about unpacking files in the [Pelican documentation](https://docs.pelicanplatform.org/getting-data-with-pelican/client#packing-objects-with-the-pack-query).
-
-### Related pages
-
--   [Manage Large Data in HTC Jobs](https://chtc.cs.wisc.edu/uw-research-computing/file-avail-largedata/)
--   [Transfer files between CHTC and your computer](https://chtc.cs.wisc.edu/uw-research-computing/transfer-files-computer/)
--   [Transfer files between CHTC and ResearchDrive](https://chtc.cs.wisc.edu/uw-research-computing/transfer-data-researchdrive/)
 
 ---
 
@@ -2728,12 +2683,6 @@ Requirements = (Target.HasCHTCStaging == true)
 queue
 ```
 
-### Related pages
-
--   [Use and transfer data in jobs on the HTC system](https://chtc.cs.wisc.edu/uw-research-computing/htc-job-file-transfer/)
--   [Check Disk Quota and Usage](https://chtc.cs.wisc.edu/uw-research-computing/check-quota/)
--   [Request a /staging directory or quota change](https://chtc.cs.wisc.edu/uw-research-computing/quota-request/)
-
 ---
 
 Source: https://chtc.cs.wisc.edu/uw-research-computing/check-quota/
@@ -2869,12 +2818,6 @@ When you've reached your quota, you may encounter error messages such as `Disk q
 3.  If you've reached your quota for the **number of files** in `/staging`, we recommend compressing your dataset into zip files or tarballs, because `/staging` is intended for storing few, large files. [Read more about this here.](https://chtc.cs.wisc.edu/uw-research-computing/file-avail-largedata/#reduce-file-counts)
 4.  If you still need more disk space, [request a higher quota.](https://chtc.cs.wisc.edu/uw-research-computing/quota-request/)
 
-### Related pages
-
--   [Use and transfer data in jobs on the HTC system](https://chtc.cs.wisc.edu/uw-research-computing/htc-job-file-transfer/)
--   [Manage large data in `/staging`](https://chtc.cs.wisc.edu/uw-research-computing/file-avail-largedata/)
--   [Request a Quota Change](https://chtc.cs.wisc.edu/uw-research-computing/quota-request/)
-
 ---
 
 Source: https://chtc.cs.wisc.edu/uw-research-computing/htc-uwdf-researchdrive/
@@ -2955,12 +2898,9 @@ output_destination = pelican://chtc.wisc.edu/researchdrive/<PI Netid>/CHTC/<path
 
 For more information about transferring output files using HTCondor, [read our guide](https://chtc.cs.wisc.edu/uw-research-computing/htc-job-file-transfer/#transfer-output-data-from-jobs).
 
-### Related pages
+### More resources
 
 -   [Research Storage (ResearchDrive)](https://it.wisc.edu/services/researchdrive/)
--   [Use and transfer data in jobs on the HTC system](https://chtc.cs.wisc.edu/uw-research-computing/htc-job-file-transfer/)
--   [Manage large data in HTC jobs](https://chtc.cs.wisc.edu/uw-research-computing/file-avail-largedata/)
--   [Transfer files between CHTC and ResearchDrive](https://chtc.cs.wisc.edu/uw-research-computing/transfer-data-researchdrive/)
 
 ---
 
@@ -3042,12 +2982,6 @@ To untar files, use the tar command again:
 ```
 tar -xzf data_files.tar.gz
 ```
-
-### Related pages
-
--   [Log in to CHTC](https://chtc.cs.wisc.edu/uw-research-computing/connecting/)
--   [Basic shell commands](https://chtc.cs.wisc.edu/uw-research-computing/basic-shell-commands/)
--   [Transfer files between CHTC and ResearchDrive](https://chtc.cs.wisc.edu/uw-research-computing/transfer-data-researchdrive/)
 
 ---
 
@@ -3134,13 +3068,6 @@ To transfer multiple files at once, first you must turn off the `smbclient` file
         ```
         smb: \> mput *.tar.gz
         ```
-        
-
-### Related pages
-
--   [Log in to CHTC](https://chtc.cs.wisc.edu/uw-research-computing/connecting/)
--   [Transfer files between CHTC and your Computer](https://chtc.cs.wisc.edu/uw-research-computing/transfer-files-computer/)
--   [Directly transfer files between ResearchDrive and your jobs](https://chtc.cs.wisc.edu/uw-research-computing/htc-uwdf-researchdrive/)
 
 ---
 
@@ -3611,12 +3538,6 @@ Apptainer is an open-source container technology for building containers. Apptai
 
 On the HTC system, you can provide the name of your Apptainer file in your submit file, and HTCondor will use a copy of it to create the software environment for executing your job. You can use Apptainer to build the container image file on CHTC servers, so there is no need to install the container software on your own computer.
 
-### Related Pages
-
--   [Use Custom Software in Jobs Using Apptainer](https://chtc.cs.wisc.edu/uw-research-computing/apptainer-htc/)
--   [Running HTC Jobs Using Docker Containers](https://chtc.cs.wisc.edu/uw-research-computing/docker-jobs/)
--   [Using Apptainer Containers on HPC](https://chtc.cs.wisc.edu/uw-research-computing/apptainer-hpc/)
-
 ---
 
 Source: https://chtc.cs.wisc.edu/uw-research-computing/apptainer-htc/
@@ -3869,16 +3790,6 @@ container_image = osdf:///chtc/staging/path/to/my-container.sif
 ```
 
 to enable transferring of the `.sif` file via the [OSDF](https://osg-htc.org/services/osdf.html) to compute capacity beyond CHTC.
-
-### Related Pages
-
--   [Building an Apptainer Container](https://chtc.cs.wisc.edu/uw-research-computing/apptainer-build/)
--   [Convert Docker Images to Apptainer Images](https://chtc.cs.wisc.edu/uw-research-computing/htc-docker-to-apptainer/)
--   [Practice Building Apptainer Containers on CHTC](https://chtc.cs.wisc.edu/uw-research-computing/hello-containers/)
--   [Advanced Apptainer Example - SUMO](https://chtc.cs.wisc.edu/uw-research-computing/apptainer-htc-advanced-example/)
--   [Using Apptainer Containers on HPC](https://chtc.cs.wisc.edu/uw-research-computing/apptainer-hpc/)
--   [Running HTC Jobs Using Docker Containers](https://chtc.cs.wisc.edu/uw-research-computing/docker-jobs/)
--   [Overview: How to Use Software](https://chtc.cs.wisc.edu/uw-research-computing/software-overview-htc/)
 
 ---
 
@@ -4191,14 +4102,6 @@ export HOME=$(pwd)
 
 If this does not address the issue, examine the error messages and consult the program documentation for how configure the program to use an alternate location for cache or temporary directories.
 
-### Related Pages
-
--   [Practice Building Apptainer Containers on CHTC](https://chtc.cs.wisc.edu/uw-research-computing/hello-containers/)
--   [Advanced Apptainer Example - SUMO](https://chtc.cs.wisc.edu/uw-research-computing/apptainer-htc-advanced-example/)
--   [Convert Docker Images to Apptainer Images](https://chtc.cs.wisc.edu/uw-research-computing/htc-docker-to-apptainer/)
--   [Use Custom Software in Jobs Using Apptainer](https://chtc.cs.wisc.edu/uw-research-computing/apptainer-htc/)
--   [Using Apptainer Containers on HPC](https://chtc.cs.wisc.edu/uw-research-computing/apptainer-hpc/)
-
 ---
 
 Source: https://chtc.cs.wisc.edu/uw-research-computing/hello-containers/
@@ -4432,10 +4335,8 @@ queue
 -   **Request enough disk space** in your submit file to transfer the container.
 -   Use the existing [**CHTC Recipes repo**](https://github.com/CHTC/recipes/tree/main/software) as templates for common installations.
 
-### Related pages
+### More resources
 
--   [Building an apptainer Container](https://chtc.cs.wisc.edu/uw-research-computing/apptainer-build)
--   [Using Apptainer Containers on CHTC](https://chtc.cs.wisc.edu/uw-research-computing/apptainer-htc)
 -   [CHTC Software Container Recipe Repo](https://github.com/CHTC/recipes/tree/main/software)
 
 ---
@@ -4817,14 +4718,6 @@ If you want to test your jobs or container, you have two options:
     ```
     
     This should start a session inside the indicated Docker container and connect you to it using ssh. Type `exit` to end the interactive job. _Note_: Files generated during your interactive job with Docker will not be transfered back to the submit node. If you have a directory on `staging`, you can transfer the files there instead; if you have questions about this, please contact a facilitator.
-    
-
-### Related Pages
-
--   [Build a Docker Container Image](https://chtc.cs.wisc.edu/uw-research-computing/docker-build/)
--   [Explore and Test Docker Containers](https://chtc.cs.wisc.edu/uw-research-computing/docker-test/)
--   [Use Custom Software in Jobs Using Apptainer](https://chtc.cs.wisc.edu/uw-research-computing/apptainer-htc/)
--   [Overview: How to Use Software](https://chtc.cs.wisc.edu/uw-research-computing/software-overview-htc/)
 
 ---
 
@@ -5081,11 +4974,6 @@ RUN cd /tmp \
  && conda create -n qiime2-2017.10 --file https://data.qiime2.org/distro/core/qiime2-2017.10-conda-linux-64.txt
 ```
 
-### Related Pages
-
--   [Running HTC Jobs Using Docker Containers](https://chtc.cs.wisc.edu/uw-research-computing/docker-jobs/)
--   [Explore and Test Docker Containers](https://chtc.cs.wisc.edu/uw-research-computing/docker-test/)
-
 ---
 
 Source: https://chtc.cs.wisc.edu/uw-research-computing/docker-test/
@@ -5273,11 +5161,6 @@ If your local test did run successfully, you are now ready to set up your Docker
 
 -   [Docker Jobs](https://chtc.cs.wisc.edu/uw-research-computing/docker-jobs/)
 
-### Related Pages
-
--   [Use Custom Software in Jobs Using Docker](https://chtc.cs.wisc.edu/uw-research-computing/docker-jobs/)
--   [Build a Docker Container Image](https://chtc.cs.wisc.edu/uw-research-computing/docker-build/)
-
 ---
 
 Source: https://chtc.cs.wisc.edu/uw-research-computing/licensed-software/
@@ -5392,11 +5275,9 @@ When using licensed software managed by CHTC you must add the following to your 
 -   **Request accurate CPUs and memory.** Run at least one test job and look at the log file produced by HTCondor to determine how much memory and disk space your jobs actually use. We recommend requesting the smallest number of CPUs where your job will finish in 1-2 days.
     
 
-### Related pages
+### More resources
 
--   [Software overview](https://chtc.cs.wisc.edu/uw-research-computing/software-overview-htc/)
 -   [Recipes](https://github.com/CHTC/recipes)
--   [Get help](https://chtc.cs.wisc.edu/uw-research-computing/get-help/)
 
 ---
 
@@ -6875,11 +6756,6 @@ CHTC's GPU servers have "nvidia-docker" installed, a specific version of Docker 
 
 Currently we recommend using ["nvidia/cuda" containers with a tag beginning with "12.1.1-devel"](https://hub.docker.com/r/nvidia/cuda/tags?page=1&name=12.1.1-devel) for best integration with our system.
 
-## Related Pages
-
--   [Interactive GPU Jobs](https://chtc.cs.wisc.edu/uw-research-computing/htc-interactive-gpu-jobs/)
--   [Machine learning jobs](https://chtc.cs.wisc.edu/uw-research-computing/machine-learning-htc/)
-
 ---
 
 Source: https://chtc.cs.wisc.edu/uw-research-computing/htc-interactive-gpu-jobs/
@@ -6936,11 +6812,8 @@ If you have access to researcher-owned GPU machines, you may submit interactive 
 4.  When you are done with your interactive session, type `exit` to return back to the Access Point.
     
 
-### Related pages
+### More resources
 
--   [Use GPUs](https://chtc.cs.wisc.edu/uw-research-computing/gpu-jobs/)
--   [Monitor your jobs](https://chtc.cs.wisc.edu/uw-research-computing/htc-monitor-jobs/)
--   [Machine learning jobs](https://chtc.cs.wisc.edu/uw-research-computing/machine-learning-htc/)
 -   [Interactive computing with BadgerCompute](https://badgercompute.wisc.edu)
 
 ---
@@ -7025,12 +6898,6 @@ If you are transferring your data to jobs:
 -   from an individual `/staging` directory, using an `osdf:///` URL.
 
 You can use capacity outside of CHTC. If you are using a different method to access your files, [contact the facilitation team](https://chtc.cs.wisc.edu/uw-research-computing/get-help/) about how you might run your work outside CHTC.
-
-### Related Pages
-
--   [Use and transfer data in jobs on the HTC system](https://chtc.cs.wisc.edu/uw-research-computing/htc-job-file-transfer/)
--   [Use Apptainer Containers](https://chtc.cs.wisc.edu/uw-research-computing/apptainer-htc/)
--   [Convert docker to apptainer](https://chtc.cs.wisc.edu/uw-research-computing/apptainer-build/#converting-a-docker-image-to-an-apptainer-container-image)
 
 ---
 
@@ -7334,11 +7201,9 @@ Once you've gotten a subset of your workflow going, it's time to refine and impr
 
 The CUDA capability is a number that corresponds to the computational capability of NVIDIA devices and loosely correlates with GPU generation. There are considerations between versions of CUDA and capability. See [Wikipedia](https://en.wikipedia.org/wiki/CUDA#GPUs_supported) for a matrix of compatibility.
 
-### Related pages
+### More resources
 
--   [Use GPUs](https://chtc.cs.wisc.edu/uw-research-computing/gpu-jobs/)
 -   [CHTC Recipes](https://github.com/CHTC/recipes/tree/main/software)
--   [Checkpoint jobs](https://chtc.cs.wisc.edu/uw-research-computing/checkpointing/)
 
 ---
 
@@ -7561,11 +7426,9 @@ When using expressions:
 -   We recommend _only_ multiplying by integers.
 -   Expressions using addition operators or floating point numbers are not recommended.
 
-### Related pages
+### More resources
 
 -   [HTCondor manual reference](https://htcondor.readthedocs.io/en/main/man-pages/condor_submit.html#retry_request_memory)
--   [Job submission basics](https://chtc.cs.wisc.edu/uw-research-computing/htcondor-job-submission/)
--   [Monitor your job](https://chtc.cs.wisc.edu/uw-research-computing/htc-monitor-jobs/)
 
 ---
 
@@ -7936,10 +7799,6 @@ Users should know:
 -   how to enable persistent connections in their SSH configuration file
 -   how to enable persistent connections in programs like WinSCP and Cyberduck
 -   how to enable persistent connections during port forwarding
-
-### Related pages
-
--   [Log in to CHTC](https://chtc.cs.wisc.edu/uw-research-computing/connecting/)
 
 ---
 
@@ -8393,9 +8252,8 @@ Screenshots of OnDemand features. From left to right: file browser, shell, text 
 -   **Shell**. Access the shell from your browser.
 -   **System Status**. See system status, including nodes, processors and jobs.
 
-### Related pages
+### More resources
 
--   [Submit jobs and create templates with the Job Composer](https://chtc.cs.wisc.edu/uw-research-computing/ood-job-composer/)
 -   [CHTC Open OnDemand](https://ondemand.chtc.wisc.edu)
 
 ---
@@ -8489,10 +8347,6 @@ You can save jobs submitted from the Job Composer as a template, so that you can
 
 -   The `manifest.yml` file describes information about your template. You can edit this manually in the text editor.
 -   When you create a new job from the template, it copies all contents from the template directory (except `manifest.yml`) to the job directory.
-
-### Related pages
-
--   [Open OnDemand Overview](https://chtc.cs.wisc.edu/uw-research-computing/ood/)
 
 ---
 
@@ -8598,10 +8452,6 @@ When you've reached your quota, you may encounter error messages such as `Disk q
 1.  Check your quota with `get_quotas`. At which data location did you reach your quota? Did you reach your disk quota or your items quota?
 2.  If possible, remove any files you no longer need from the system.
 3.  If you still need more disk space, [request more quota.](https://chtc.cs.wisc.edu/uw-research-computing/quota-request/)
-
-### Related pages
-
--   [HPC System Overview](https://chtc.cs.wisc.edu/uw-research-computing/hpc-overview/)
 
 ---
 
@@ -8808,12 +8658,11 @@ module use ~/custom_modules
 
 Now when you use `module avail`, you should see your custom module listed. You can now use `module load` to load your custom module!
 
-### Related pages
+### More resources
 
 -   [Lmod official documentation](https://lmod.readthedocs.io/en/latest/)
     -   [An introduction to writing modulefiles](https://lmod.readthedocs.io/en/latest/015_writing_modules.html)
     -   [Advanced user guide for personal modulefiles](https://lmod.readthedocs.io/en/latest/020_advanced.html)
--   [Software overview and policies](https://chtc.cs.wisc.edu/uw-research-computing/hpc-software/)
 
 ---
 
@@ -10674,10 +10523,6 @@ In your executable script, to run CST, use:
 ```
 cst_design_environment <arguments>
 ```
-
-### Related pages
-
--   [Licensed software](https://chtc.cs.wisc.edu/uw-research-computing/licensed-software/)
 
 ---
 

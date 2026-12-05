@@ -6,5 +6,5 @@
 :HL["/uw-research-computing/guide-icons/noun_people_1188645.png","image"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"c","k":"staff/writing-documentation","s":["how-tos","hpc","htc","learning-resources","other-resources","user-portal"]},"h":65632,"c":"$Q3"}]]
-1:[["children",{"s":"uw-research-computing","h":131168,"c":"$Q2"}]]
-0:{"b":"0Wat24ACMrjg6suPX05ti","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
+1:[["children",{"s":"uw-research-computing","h":131136,"c":"$Q2"}]]
+0:{"b":"6DTI3SfIs7DBK27bdnQQ9","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}
