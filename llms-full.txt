@@ -122,13 +122,13 @@ This roadmap shows the main steps for getting started on CHTC's HTC system. Use 
 
 Whether you are preparing to use CHTC for the first time or reviewing a specific part of the process, this page can help you find the right next step.
 
-![Path showing the eight steps to get started with CHTC.](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/roadmap-steps-opt-1200.WEBP)
+![Path showing the eight steps to get started with CHTC.](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/roadmap-steps-opt-1920.WEBP)
 
 ### Step One: Introduction to the High Throughput Computing Strategy
 
 Like nearly all large-scale compute systems, users of both CHTC's High Throughput and High Performance systems prepare their computational work and submit them as tasks called jobs. These jobs run on execution points, which are the computers that perform the work.
 
-![The process of submitting a job including the access point, job queue, and execution points.](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/roadmap-workflow-opt-1200.WEBP)
+![The process of submitting a job including the access point, job queue, and execution points.](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/roadmap-workflow-opt-1920.WEBP)
 
 **Terminology:**
 
@@ -159,7 +159,7 @@ Before you can submit jobs, you need access to a CHTC account. If you have not r
 
 To use CHTC, you first log in to an **access point**. An access point, also called a submit server, is the computer you connect to before your jobs run. It is where you prepare your files, write your submit instructions, and send your jobs to HTCondor.
 
-![Steps to access point](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/roadmap-path-to-access-point-opt-1200.WEBP)
+![Steps to access point](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/roadmap-path-to-access-point-opt-1920.WEBP)
 
 For security purposes, every CHTC user is required to be connected to either a University of Wisconsin internet network or campus VPN and to use two-factor authentication when logging in.
 
@@ -175,7 +175,7 @@ Each task you submit to the system is called a **job**.
 
 A job is the full set of instructions and files needed to run a piece of work. This can include the **command or script, input files, software, and instructions for where to save output files, error messages, or log files**.
 
-![Components of a job including software environment, command or script, input/output files, standard output/error, resource requirement.](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/roadmap-job-components-opt-1200.WEBP)
+![Components of a job including software environment, command or script, input/output files, standard output/error, resource requirement.](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/roadmap-job-components-opt-1920.WEBP)
 
 Jobs are submitted to **HTCondor**, the system that manages where and when jobs run. **HTCondor is a job scheduler**.
 
@@ -203,7 +203,7 @@ For most users, we recommend using a **container.**
 
 A **software container** packages your software with the operating system, tools, and settings it needs to run into a portable object. When your job runs, it launches inside of the container with the software environment that you've set up. This ensures that your jobs can run on almost any machine, no matter which operating system or libraries the machines have installed, because your container has the tools your jobs need.
 
-![Icons for $PATH, libraries, software, code are packaged into a box representing a container.](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/roadmap-containers-opt-1200.WEBP)
+![Icons for $PATH, libraries, software, code are packaged into a box representing a container.](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/roadmap-containers-opt-1920.WEBP)
 
 _Containers keep everything together so it is easier to move and run!_
 
@@ -236,7 +236,7 @@ There are two primary storage locations: `/home` and `/staging`.
 
 `/home` is more efficient at handling "small" files, while `/staging` is more efficient at handling "large" files. For more information on what is considered "small" and "large" data files and to learn how to use files stored in these locations for jobs, visit our [📁 HTC Data guide](https://chtc.cs.wisc.edu/uw-research-computing/htc-job-file-transfer/) .
 
-![Data from your computer, GitHub, Globus, ResearchDrive, or other sources is uploaded to CHTC, then stored in /home for smaller files or /staging for larger files.](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/roadmap-upload-data-opt-1200.WEBP)
+![Data from your computer, GitHub, Globus, ResearchDrive, or other sources is uploaded to CHTC, then stored in /home for smaller files or /staging for larger files.](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/roadmap-upload-data-opt-1920.WEBP)
 
 **Transfer your Files to CHTC**
 
@@ -249,7 +249,7 @@ The best way to move your data depends on where your files are stored and how yo
 -   [Using Globus to Transfer Files to and from CHTC](https://chtc.cs.wisc.edu/uw-research-computing/globus/)
 -   [Remotely Access a Private GitHub Repository](https://chtc.cs.wisc.edu/uw-research-computing/github-remote-access/)
 
-![Data can move to CHTC from your computer, ResearchDrive, GitHub, or Globus using different transfer tools, then be saved in /home or /staging.](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/roadmap-transfer-data-opt-1200.WEBP)
+![Data can move to CHTC from your computer, ResearchDrive, GitHub, or Globus using different transfer tools, then be saved in /home or /staging.](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/roadmap-transfer-data-opt-1920.WEBP)
 
 ### Step Six: Run Test Jobs
 
@@ -261,7 +261,7 @@ Start with **one test job** first. After it finishes, check the files HTCondor c
 
 HTCondor creates several files that can help you review what happened when your test job ran:
 
-![Icons and descriptions for .log, .out, and .err files.](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/roadmap-output-files-opt-1200.WEBP)
+![Icons and descriptions for .log, .out, and .err files.](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/roadmap-output-files-opt-1920.WEBP)
 
 -   The `.log` file shows information about how the job ran and resources used.
 -   The `.out` file shows the text your code printed while it was running.
@@ -312,7 +312,7 @@ Because of this, you should always keep copies of important scripts and input fi
 -   ResearchDrive
 -   Another backed up storage system
 
-![Diagram for a data lifecycle including upload data, run analysis, generate results, download and archive results, remove data from CHTC, and make space for the next project.](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/roadmap-data-lifecycle-opt-1200.WEBP)
+![Diagram for a data lifecycle including upload data, run analysis, generate results, download and archive results, remove data from CHTC, and make space for the next project.](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/roadmap-data-lifecycle-opt-1920.WEBP)
 
 _This lifecycle shows how data should move through CHTC._
 
@@ -973,7 +973,7 @@ This guide discusses how to run jobs on the CHTC using HTCondor.
 
 The process of running computational workflows on CHTC resources follows the following outline:
 
-![](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/overview_htcondor_job_submission-opt-1200.WEBP)
+![](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/overview_htcondor_job_submission-opt-1920.WEBP)
 
 **Terminology:**
 
@@ -2427,7 +2427,7 @@ This guide covers general information on using and transferring data on the HTC 
 
 ### Data storage locations
 
-![](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/htc-data-spaces-opt-1200.WEBP)
+![](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/htc-data-spaces-opt-1920.WEBP)
 
 The HTC system has two primary locations where users can place their files:
 
@@ -2478,7 +2478,7 @@ Ensure you are using the correct file transfer protocol for efficiency. Failure 
 
 When a job completes, by default, HTCondor will only return **newly created or edited files in top-level directory** back to your `/home` directory. **Files in subdirectories are _not_ transferred.** Ensure that the files you want are in the top-level directory by moving them, [creating tarballs](https://chtc.cs.wisc.edu/uw-research-computing/transfer-files-computer/#transfer-multiple-files-using-tarballs), or specifying them in your submit file.
 
-![](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/htc-output-file-opt-1200.WEBP)
+![](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/htc-output-file-opt-1920.WEBP)
 
 The directory structure of an example job on the execution point. In this example, according to its default behavior, HTCondor will only transfer the newly created "output\_file" and will not transfer the subdirectory "output/".
 
@@ -2834,7 +2834,7 @@ Users can transfer files directly between [ResearchDrive](https://it.wisc.edu/se
 
 ResearchDrive behaves as a "staging" location for data to be used in jobs.
 
-![A diagram illustrating data transfer between CHTC data spaces, ResearchDrive, and Execution Points (where jobs are run).](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/uwdf-researchdrive-diagram-opt-1200.WEBP)
+![A diagram illustrating data transfer between CHTC data spaces, ResearchDrive, and Execution Points (where jobs are run).](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/uwdf-researchdrive-diagram-opt-1920.WEBP)
 
 A diagram illustrating data transfer between CHTC data spaces, ResearchDrive, and Execution Points (where jobs are run).
 
@@ -2937,7 +2937,7 @@ scp file username@hostname:/home/username
 
 If you would like these files to end up in a different directory inside your home directory, just add it to the path at the end of the command.
 
-![The scp command explained. The first argument is the source, and the second argument is the destination.](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/scp01-opt-1200.WEBP)
+![The scp command explained. The first argument is the source, and the second argument is the destination.](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/scp01-opt-1920.WEBP)
 
 Diagram of the scp command. Replace the source with the name of your file, and destination with where you'd like the file to be copied.
 
@@ -2955,7 +2955,7 @@ For transferring many files, it will be easiest to [create a compressed tarball 
 
 Users can download programs with a graphical user interface to help them transfer files between their computers and CHTC. For Windows, we recommend [WinSCP](https://winscp.net/eng/download.php). It requires the same information as Putty (hostname, username), and once it's set up, looks like this:
 
-![](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/WinSCPPortable-opt-1200.WEBP)
+![](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/WinSCPPortable-opt-1920.WEBP)
 
 The left window is a directory on your computer, the right window is your home directory in CHTC. To move files between the two, simply use your mouse to drag and drop the files.
 
@@ -2969,7 +2969,7 @@ If you are transferring many files and/or large data, we recommend compressing t
 tar -czf data_files.tar.gz file_directory/
 ```
 
-![The tar compression command explained. The first argument is the tarball to be created, and the second argument is the directory or list of files to be compressed.](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/tar01-opt-1200.WEBP)
+![The tar compression command explained. The first argument is the tarball to be created, and the second argument is the directory or list of files to be compressed.](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/tar01-opt-1920.WEBP)
 
 Diagram of the tar compression command. The first argument (blue) is the name of the tar.gz to be created, and the second argument (green) is the directory of files to be compressed.
 
@@ -3096,7 +3096,7 @@ You can use the Globus web interface to transfer files to and from CHTC. In the 
 
 The first step is to find the CHTC Globus endpoints. They can be found in the Globus web interface by searching endpoints for "CHTC Staging" or "CHTC Projects".
 
-![CHTC Globus endpoints](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/guides-globus-endpoints-opt-1200.WEBP)
+![CHTC Globus endpoints](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/guides-globus-endpoints-opt-1920.WEBP)
 
 Or can be found at these links:
 
@@ -3276,7 +3276,7 @@ In order to run jobs on the High Throughput Computing (HTC) system, researchers 
 
 For most CHTC users, we recommend using a container for your software environment. A container is a portable, self-contained operating system and can be easily executed on different computers. When building the container you can choose the operating system you want to use, and can install programs as if you were the owner of the computer.
 
-![](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/container-analogy-infographic2-opt-1200.WEBP)
+![](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/container-analogy-infographic2-opt-1920.WEBP)
 
 In general, if you have not used containers before, we recommend using Apptainer containers.
 
@@ -3448,13 +3448,13 @@ _"A container is a standard unit of software that packages up code and all its d
 
 A container is a portable, self-contained operating system and can be easily executed on different computers regardless of their operating systems or programs. When building the container you can choose the operating system you want to use, and can install programs as if you were the owner of the computer.
 
-![](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/container-analogy-infographic1-opt-1200.WEBP)
+![](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/container-analogy-infographic1-opt-1920.WEBP)
 
 As an analogy, you could consider a container to be like a camping backpack. Every time you plan to use it, you will need a standard set of gear, which you could pre-pack. Other items, like maps, food, or fuel would depend on where you're going, but you would still have access to the standard gear.
 
 In the same way, you build a container image by installing your software and any additional dependencies. Jobs that use containers can differ in their tasks or data, but they still have access to the installed software and environment.
 
-![](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/container-analogy-infographic2-opt-1200.WEBP)
+![](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/container-analogy-infographic2-opt-1920.WEBP)
 
 While there are some caveats, containers are useful for deploying software on shared computing systems like CHTC, where you do not have permission to install programs directly.
 
@@ -5513,7 +5513,7 @@ Some jobs may take many hours or even days to finish. If one of these jobs is in
 
 Checkpointing lets the job save its progress along the way, so it can **continue from a saved point** instead of restarting from the beginning.
 
-![The process and steps of exit-driven checkpointing](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/checkpointing-exit-driven-opt-1200.WEBP)
+![The process and steps of exit-driven checkpointing](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/checkpointing-exit-driven-opt-1920.WEBP)
 
 On the HTC system, this is especially useful for jobs that might exceed the **72-hour default runtime limit** or are running on shared or backfill resources (e.g. [`want_campus_pools` or `want_ospool`](https://chtc.cs.wisc.edu/uw-research-computing/scaling-htc/), [`+is_resumable`](https://chtc.cs.wisc.edu/uw-research-computing/gpu-jobs/)), where a job may be evicted before it finishes.
 
@@ -5729,7 +5729,7 @@ For your own project, you will need to decide what information must be saved, ho
 
 At CHTC, we recommend **exit-driven checkpointing**. With this method, the program saves its progress whenever it reaches the checkpoints defined in the script.
 
-![The process and steps of exit driven checkpointing](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/checkpointing-exit-driven-opt-1200.WEBP)
+![The process and steps of exit driven checkpointing](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/checkpointing-exit-driven-opt-1920.WEBP)
 
 1.  After submitting the job(s) successfully, it runs until it reaches a checkpoint.
 2.  The job exits on purpose with checkpoint exit code `85`.
@@ -6185,7 +6185,7 @@ If the first HTCondor job using `A.sub` is fairly short, then manually running t
 
 In this scenario, our workflow could be described as a DAG consisting of two nodes (`A.sub` and `B.sub`) connected by a single edge (`output.txt`). To represent this relationship, we will define nodes `A` and `B` - corresponding to `A.sub` and `B.sub`, respectively - and connect them with a line pointing from `A` and `B`, like in this figure:
 
-![Node A with arrow pointing to Node B](https://chtc.cs.wisc.edu/images/docs/nextImageExportOptimizer/simple-DAG_fig-opt-1200.WEBP)
+![Node A with arrow pointing to Node B](https://chtc.cs.wisc.edu/images/docs/nextImageExportOptimizer/simple-DAG_fig-opt-1920.WEBP)
 
 In order to use DAGMan to run this workflow, we need to communicate this structure to DAGMan via the `.dag` input file.
 
@@ -6406,7 +6406,7 @@ These types are by no means "official", nor are they the only types of structure
 
 As mentioned above, the "Diamond DAG" is the simplest example of a "split and recombine" DAG. In this case, the first node `TOP` is connected to two nodes `LEFT` and `RIGHT` (the "split"), which are then connected to the final node `BOTTOM` (the "recombine").
 
-![Diamond DAG figure](https://chtc.cs.wisc.edu/nextImageExportOptimizer/2760688500795922-opt-1200.WEBP)
+![Diamond DAG figure](https://chtc.cs.wisc.edu/nextImageExportOptimizer/2760688500795922-opt-1920.WEBP)
 
 To describe the flow of the DAG and the parts needed to execute it, DAGMan uses a custom description language in an input file, typically named `<DAG Name>.dag`. The two most important commands in the DAG description language are:
 
@@ -7061,7 +7061,7 @@ Source: https://chtc.cs.wisc.edu/uw-research-computing/machine-learning-htc/
 
 This guide provides some of our recommendations for success in running machine learning and AI workflows on the HTC system.
 
-![Flowchart illustrating three stages to getting AI workflows running on the HTC system: (1) Develop and test, (2) Distribute work, (3) Improve workflow](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/researcher-to-ai-proficiency-opt-1200.WEBP)
+![Flowchart illustrating three stages to getting AI workflows running on the HTC system: (1) Develop and test, (2) Distribute work, (3) Improve workflow](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/researcher-to-ai-proficiency-opt-1920.WEBP)
 
 There are **three stages** to getting your ML/AI workflow running smoothly on the HTC system:
 
@@ -7077,7 +7077,7 @@ In this stage, you are developing your code and scripts to be used on the HTC sy
 
 Take hyperparameter tuning, for example. Your desired workflow might look something like this:
 
-![Flowchart illustrating a hyperparameter tuning workflow.](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/hyperparameter-tuning-opt-1200.WEBP)
+![Flowchart illustrating a hyperparameter tuning workflow.](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/hyperparameter-tuning-opt-1920.WEBP)
 
 Instead of developing your scripts to run entire workflow as a single job, you should develop scripts for sections of your workflow. In our example of hyperparameter tuning, we'll want to focus on developing scripts for the _training_ step. Why?
 
@@ -7477,7 +7477,7 @@ Source: https://chtc.cs.wisc.edu/uw-research-computing/get-help/
 
 # Get Help
 
-![CHTC's research computing facilitators](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/20240308_facilitators_morgridge-opt-1200.WEBP)
+![CHTC's research computing facilitators](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/20240308_facilitators_morgridge-opt-1920.WEBP)
 
 ### Reach out to the Facilitation Team
 
@@ -8242,7 +8242,7 @@ All HPC users can access CHTC Open OnDemand. Open OnDemand is currently not avai
 
 ### Features
 
-![](https://chtc.cs.wisc.edu/images/uw-research-computing/nextImageExportOptimizer/ood-features-opt-1200.WEBP)
+![](https://chtc.cs.wisc.edu/images/uw-research-computing/nextImageExportOptimizer/ood-features-opt-1920.WEBP)
 
 Screenshots of OnDemand features. From left to right: file browser, shell, text editor, job composer.
 
@@ -8287,11 +8287,11 @@ For example, the path `/scratch/netid/ase` points to a directory with the submit
 
 1.  In the navigation bar, click **Jobs** then **Job Composer**.
     
-    ![](https://chtc.cs.wisc.edu/images/uw-research-computing/nextImageExportOptimizer/ood-job-composer-01-opt-1200.WEBP)
+    ![](https://chtc.cs.wisc.edu/images/uw-research-computing/nextImageExportOptimizer/ood-job-composer-01-opt-1920.WEBP)
     
 2.  In the Job Composer, click the **+New Job** dropdown menu. Select **From Specified Path**.
     
-    ![](https://chtc.cs.wisc.edu/images/uw-research-computing/nextImageExportOptimizer/ood-job-composer-02-opt-1200.WEBP)
+    ![](https://chtc.cs.wisc.edu/images/uw-research-computing/nextImageExportOptimizer/ood-job-composer-02-opt-1920.WEBP)
     
 3.  You will see a new page. Fill each field with your job information.
     
@@ -8301,13 +8301,13 @@ For example, the path `/scratch/netid/ase` points to a directory with the submit
     -   **Cluster**. Select _CHTC Spark Cluster_.
     -   **Account**. Leave this blank.
     
-    ![](https://chtc.cs.wisc.edu/images/uw-research-computing/nextImageExportOptimizer/ood-job-composer-03-opt-1200.WEBP)
+    ![](https://chtc.cs.wisc.edu/images/uw-research-computing/nextImageExportOptimizer/ood-job-composer-03-opt-1920.WEBP)
     
     Click **Save**.
     
 4.  Review the details of your job (located on the right-hand side). If needed, use the editor to edit your submit script.
     
-    ![](https://chtc.cs.wisc.edu/images/uw-research-computing/nextImageExportOptimizer/ood-job-composer-05-opt-1200.WEBP)
+    ![](https://chtc.cs.wisc.edu/images/uw-research-computing/nextImageExportOptimizer/ood-job-composer-05-opt-1920.WEBP)
     
 5.  When you are ready to submit your job, click the green **▶ Submit** button.
     
@@ -8320,25 +8320,25 @@ You can save jobs submitted from the Job Composer as a template, so that you can
     
 2.  Click **☆ Create Template**.
     
-    ![](https://chtc.cs.wisc.edu/images/uw-research-computing/nextImageExportOptimizer/ood-job-composer-06-opt-1200.WEBP)
+    ![](https://chtc.cs.wisc.edu/images/uw-research-computing/nextImageExportOptimizer/ood-job-composer-06-opt-1920.WEBP)
     
 3.  Fill out each field.
     
-    ![](https://chtc.cs.wisc.edu/images/uw-research-computing/nextImageExportOptimizer/ood-job-composer-07-opt-1200.WEBP)
+    ![](https://chtc.cs.wisc.edu/images/uw-research-computing/nextImageExportOptimizer/ood-job-composer-07-opt-1920.WEBP)
     
 4.  Click **Save**. You will be redirected to the _Templates_ view of the Job Composer.
     
 5.  Edit template files. Delete any extra files that should not be part of the template, such as standard output, error, or other output files. To delete, click the **Open Dir** button.
     
-    ![](https://chtc.cs.wisc.edu/images/uw-research-computing/nextImageExportOptimizer/ood-job-composer-08-opt-1200.WEBP)
+    ![](https://chtc.cs.wisc.edu/images/uw-research-computing/nextImageExportOptimizer/ood-job-composer-08-opt-1920.WEBP)
     
 6.  In the file browser, select and delete extra files.
     
-    ![](https://chtc.cs.wisc.edu/images/uw-research-computing/nextImageExportOptimizer/ood-job-composer-09-opt-1200.WEBP)
+    ![](https://chtc.cs.wisc.edu/images/uw-research-computing/nextImageExportOptimizer/ood-job-composer-09-opt-1920.WEBP)
     
 7.  Now you can submit a job with your template! From the _Template_ view, select your new template and click **Create New Job**.
     
-    ![](https://chtc.cs.wisc.edu/images/uw-research-computing/nextImageExportOptimizer/ood-job-composer-10-opt-1200.WEBP)
+    ![](https://chtc.cs.wisc.edu/images/uw-research-computing/nextImageExportOptimizer/ood-job-composer-10-opt-1920.WEBP)
     
     This creates a new directory in `/scratch/$USER/ondemand/projects/default`, from which you can use the file browser/text editor to modify files before you submit.
     
@@ -10091,7 +10091,7 @@ Source: https://chtc.cs.wisc.edu/uw-research-computing/bioinformatics-cafe/
 
 # Bioinformatics Café @ CHTC
 
-![Researchers gathered with laptops, collaborating in a casual setting](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/20240308_Morgridge_3767_2x1-opt-1200.WEBP)
+![Researchers gathered with laptops, collaborating in a casual setting](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/20240308_Morgridge_3767_2x1-opt-1920.WEBP)
 
 ### Connect and find resources with the Bioinformatics community
 
@@ -10598,27 +10598,27 @@ Source: https://chtc.cs.wisc.edu/uw-research-computing/facilitation-team/
 
 ### Meet CHTC's Research Computing Facilitators
 
-![Christina Koch's headshot](https://chtc.cs.wisc.edu/nextImageExportOptimizer/6859553192947266-opt-1200.WEBP)
+![Christina Koch's headshot](https://chtc.cs.wisc.edu/nextImageExportOptimizer/6859553192947266-opt-1920.WEBP)
 
 **Christina Koch**  
 Lead Research Computing Facilitator
 
-![Amber Lim's headshot](https://chtc.cs.wisc.edu/nextImageExportOptimizer/2440294741362799-opt-1200.WEBP)
+![Amber Lim's headshot](https://chtc.cs.wisc.edu/nextImageExportOptimizer/2440294741362799-opt-1920.WEBP)
 
 **Amber Lim**  
 Research Computing Facilitator
 
-![Andrew Owen's headshot](https://chtc.cs.wisc.edu/nextImageExportOptimizer/8702195496468381-opt-1200.WEBP)
+![Andrew Owen's headshot](https://chtc.cs.wisc.edu/nextImageExportOptimizer/8702195496468381-opt-1920.WEBP)
 
 **Andrew Owen**  
 Research Computing Facilitator
 
-![Danny Morales's headshot](https://chtc.cs.wisc.edu/nextImageExportOptimizer/1076870232920253-opt-1200.WEBP)
+![Danny Morales's headshot](https://chtc.cs.wisc.edu/nextImageExportOptimizer/1076870232920253-opt-1920.WEBP)
 
 **Danny Morales**  
 Research Computing Facilitator
 
-![Evan Linck's headshot](https://chtc.cs.wisc.edu/nextImageExportOptimizer/95492968202716-opt-1200.WEBP)
+![Evan Linck's headshot](https://chtc.cs.wisc.edu/nextImageExportOptimizer/95492968202716-opt-1920.WEBP)
 
 **Evan Linck**  
 Research Computing Facilitator
@@ -10665,7 +10665,7 @@ If you are a current/prospective UW - Madison faculty member or PI and want to p
 
 [Faculty Hiring](#for-faculty-hiring-committees)[Prospective/Incoming Faculty](#for-prospective-or-incoming-faculty)[Current Faculty](#for-current-faculty)
 
-![A CHTC facilitator talking with a researcher](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/danny-talking-opt-1200.WEBP)
+![A CHTC facilitator talking with a researcher](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/danny-talking-opt-1920.WEBP)
 
 ## For faculty hiring committees
 
@@ -10925,7 +10925,7 @@ To apply for a CHTC account, you must:
 
 Follow the instructions below if you are a UW-Madison researcher (undergraduate, graduate, postdoc, staff, and faculty).
 
-![Steps to access point](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/roadmap-path-to-access-point-opt-1200.WEBP)
+![Steps to access point](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/roadmap-path-to-access-point-opt-1920.WEBP)
 
 Process for requesting a CHTC account. If you are part of an new group, you will meet with a facilitator before your account is created.
 
@@ -10953,7 +10953,7 @@ Source: https://chtc.cs.wisc.edu/uw-research-computing/form-1-researcher/
 
 Follow the instructions below if you are a UW-Madison researcher (undergraduate, graduate, postdoc, staff, and faculty).
 
-![Steps to access point](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/roadmap-path-to-access-point-opt-1200.WEBP)
+![Steps to access point](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/roadmap-path-to-access-point-opt-1920.WEBP)
 
 Process for requesting a CHTC account. If you are part of an new group, you will meet with a facilitator before your account is created.
 
@@ -12061,7 +12061,7 @@ Source: https://chtc.cs.wisc.edu/uw-research-computing/researcher-forum-2026/
 
 # CHTC Researcher Forum 2026
 
-![Attendees at a CHTC event](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/HTC23-osg-services-cropped-opt-1200.WEBP)
+![Attendees at a CHTC event](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/HTC23-osg-services-cropped-opt-1920.WEBP)
 
 We invite all CHTC users and the UW-Madison research computing community to join us at the 2nd CHTC Researcher Forum on **February 17**!
 
@@ -12092,7 +12092,7 @@ All CHTC users (undergraduate, graduate, postdoc, staff, PI) and those in the re
 | 3:45 - 4:25 | Poster session + refreshments |
 | 4:25 - 4:30 | Closing remarks |
 
-![Dr. Ariana Negreiro](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/ariana-negreiro-opt-1200.WEBP)
+![Dr. Ariana Negreiro](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/ariana-negreiro-opt-1920.WEBP)
 
 ### Keynote Speaker
 
@@ -12110,7 +12110,7 @@ Negreiro created automated pipelines to process over 200 TBs of image data durin
 
 ### Call for posters
 
-![Attendees chatting at HTC24](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/2024_HTC_attendees_chatting-opt-1200.WEBP)
+![Attendees chatting at HTC24](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/2024_HTC_attendees_chatting-opt-1920.WEBP)
 
 #### Apply to present a poster!
 
