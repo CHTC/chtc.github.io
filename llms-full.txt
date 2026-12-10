@@ -161,8 +161,6 @@ To use CHTC, you first log in to an **access point**. An access point, also call
 
 ![Steps to access point](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/roadmap-path-to-access-point-opt-1920.WEBP)
 
-For security purposes, every CHTC user is required to be connected to either a University of Wisconsin internet network or campus VPN and to use two-factor authentication when logging in.
-
 See how to [💻 Log In to CHTC Resources](https://chtc.cs.wisc.edu/uw-research-computing/connecting/).
 
 After you know how to log in, the next step is to learn how to **submit jobs**.
@@ -279,23 +277,11 @@ When the small batch finishes, review the output files and [check your available
 
 > If the test jobs finish successfully and your quota is large enough, you are ready to submit your full workflow!
 
-If your test jobs **do not** run successfully, do not submit your full workflow yet. First, check your `.log`, `.out`, and `.err` files to understand what happened. You should also check whether your jobs were placed on hold by using `condor_q jobID -hold`.
-
-Fix any issues before submitting more jobs. This helps prevent the same problem from happening across your full workflow.
-
 If you are not sure what went wrong or need help troubleshooting, contact the [💬 CHTC Facilitation team](https://chtc.cs.wisc.edu/uw-research-computing/get-help/) for assistance.
 
 ### Step Seven: Access More Compute Capacity
 
 After your test jobs run successfully, you may be ready to run more jobs or use GPUs. If your workflow needs more compute capacity than CHTC can provide locally, you may be able to access additional CPUs or GPUs outside of CHTC.
-
-This may be a good option if your jobs:
-
--   Run for less than about 10 hours
--   Use less than about 20 GB of data per job
--   Do not require CHTC modules
-
-If your jobs meet these requirements, you may be able to have more jobs running at the same time.
 
 To use this additional capacity, your jobs may run on hardware that CHTC does not own. Instead, your jobs will "backfill" on resources owned by research groups, UW-Madison departments and organizations, and a national scale compute system: the OSG's Open Science Pool. This allows researchers to access capacity beyond what CHTC can provide.
 
