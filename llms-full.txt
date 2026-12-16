@@ -8848,14 +8848,18 @@ Source: https://chtc.cs.wisc.edu/uw-research-computing/get-help/
 -   [Email support](#email-support)
 -   [Virtual office hours](#office-hours)
 -   [Bioinformatics Cafe](#bioinformatics-cafe)
--   [Make an appointment](#make-an-appointment)
 
 ### Or visit these resources
 
--   [Check system status](https://status.chtc.wisc.edu)
 -   [Request an account](https://chtc.cs.wisc.edu/uw-research-computing/form/)
 -   [Request a quota change](https://chtc.cs.wisc.edu/uw-research-computing/quota-request/)
 -   [Community forum](https://community.chtc.wisc.edu)
+
+### System Status
+
+Loading current status-page events…
+
+[View full system status](https://status.chtc.wisc.edu/)
 
 ### Email support
 
@@ -8906,14 +8910,6 @@ More information here:
 _Due to the amount of new user applications this semester, we are reserving consultations for groups that are brand new to CHTC._ All other groups/users can come to office hours or email us for support.
 
 If you cannot attend office hours and feel a meeting would be beneficial, email us and we will let you know the likely wait time for a consultation.
-
-### Check the Status Page
-
-[Check System Status](https://status.chtc.wisc.edu)
-
-Our Status page reports system issues, outages, and scheduled maintenance. Major outages and maintenance issues are communicated via the `chtc-users` email list, but minor issues and updates to ongoing issues are communicated via the status page.
-
-**If you are experiencing an issue with the system, please check the status page! If you don't see a corresponding incident, feel free to email us.**
 
 ### Ask the Community
 
