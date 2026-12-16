@@ -6553,13 +6553,71 @@ Source: https://chtc.cs.wisc.edu/uw-research-computing/gpu-jobs/
 
 # Use GPUs
 
-## Overview
+GPUs (Graphics Processing Units) run very large numbers of simple calculations in parallel. Programs written to use them, such as machine learning frameworks, image processing, and some simulations, can run many times faster on GPUs than on CPUs. CHTC's High Throughput Computing (HTC) system has shared GPUs that any CHTC user can run jobs on, plus more capacity through backfill and the OSPool.
 
-GPUs (Graphical Processing Units) are a special kind of computer processor that are optimized for running very large numbers of simple calculations in parallel, which often can be applied to problems related to image processing or machine learning. Well-crafted GPU programs for suitable applications can outperform implementations running on CPUs by a factor of ten or more, _but only when the program is written and designed explicitly to run on GPUs using special libraries like CUDA_. For researchers who have problems that are well-suited to GPU processing, it is possible to run jobs that use GPUs in CHTC. Read on to determine:
+## Start here
 
-## A. Available GPUs
+### [Quick start](https://chtc.cs.wisc.edu/uw-research-computing/gpu-jobs/quickstart/)
 
-CHTC's open capacity GPUs are available to any user of the high throughput computing (HTC) system. They are provided by the [CHTC GPU Lab](https://chtc.cs.wisc.edu/uw-research-computing/gpu-lab/). Researchers also own GPUs on CHTC. When these cards are not in use by their owners, your jobs can run on them if you opt in as backfill. CHTC users can also access GPUs on the OSPool, which has an average of 275 GPUs available per hour. See [GPU capacity beyond the GPU Lab](#c-gpu-capacity-beyond-the-chtc-gpu-lab) for details on accessing backfill or the OSPool.
+Already run HTC jobs? Get the submit file options and list of GPU resources.
+
+### [Software and containers](https://chtc.cs.wisc.edu/uw-research-computing/gpu-jobs/software/)
+
+Use GPU-enabled software in your job with containers and CHTC's recipes.
+
+## Plan and scale your jobs
+
+### [Choose and size your GPU](https://chtc.cs.wisc.edu/uw-research-computing/gpu-jobs/choose-gpu/)
+
+Pick GPU memory and hardware, estimate memory needs, and use more than one GPU.
+
+### [Find compatible GPUs](https://chtc.cs.wisc.edu/uw-research-computing/gpu-jobs/gpu-compatibility/)
+
+See which GPUs your PyTorch, TensorFlow or JAX version runs on, and get the submit file lines.
+
+### [Checkpoint jobs](https://chtc.cs.wisc.edu/uw-research-computing/checkpointing/)
+
+Save progress so jobs can resume, run past time limits, and use backfill GPUs.
+
+### [Get more GPUs](https://chtc.cs.wisc.edu/uw-research-computing/gpu-jobs/more-gpus/)
+
+Run on research group GPUs as backfill, campus pools, and the OSPool.
+
+## Test and fix jobs
+
+### [Interactive GPU jobs](https://chtc.cs.wisc.edu/uw-research-computing/gpu-jobs/interactive/)
+
+Test and debug on a GPU interactively for up to 4 hours.
+
+## The CHTC GPU Lab
+
+CHTC's shared GPUs are provided by the CHTC GPU Lab, created by a [UW2020-funded project](https://research.wisc.edu/funding/uw2020/round-5-projects/enabling-graphics-processing-unit-based-data-science/) to expand shared GPU computing at UW-Madison. The CHTC GPU Lab mailing list announces new GPU hardware and GPU-related events, asks GPU users for feedback, and shares best practices for GPU computing at CHTC. To join, email [chtc-gpu-lab+managers@g-groups.wisc.edu](mailto:chtc-gpu-lab+managers@g-groups.wisc.edu) and ask to be added. The list administrators review each request.
+
+The CHTC GPU Lab is led by Anthony Gitter, Christina Koch, Brian Bockelman, and Miron Livny. The original UW2020 project was led by Anthony Gitter, Lauren Michael, Brian Bockelman, and Miron Livny and funded by the Office of the Vice Chancellor for Research and Graduate Education and the Wisconsin Alumni Research Foundation. For more information about the CHTC GPU Lab, contact [Anthony Gitter](https://www.biostat.wisc.edu/~gitter/index.html).
+
+---
+
+Source: https://chtc.cs.wisc.edu/uw-research-computing/gpu-jobs/quickstart/
+
+# GPU Quick Start
+
+This page is a minimal guide for experienced HTC users who want to start using GPUs in their jobs at CHTC.
+
+## GPU job limits
+
+**GPU jobs have different time limits and job number limits than jobs that only use CPUs.**
+
+| Job length | Maximum runtime | Per-user limitation |
+| --- | --- | --- |
+| Short | 12 hrs | 2/3 of CHTC GPU Lab GPUs |
+| Medium | 24 hrs | 1/3 of CHTC GPU Lab GPUs |
+| Long | 3 days | up to 4 GPUs in use |
+
+## Available GPUs
+
+CHTC's open capacity GPUs are available to any user of the high throughput computing (HTC) system. They are provided by the [CHTC GPU Lab](https://chtc.cs.wisc.edu/uw-research-computing/gpu-jobs/#the-chtc-gpu-lab). Researchers also own GPUs on CHTC. When these cards are not in use by their owners, your jobs can run on them if you opt in as backfill. CHTC users can also access GPUs on the [OSPool](https://osg-htc.org/about/open_science_pool/), which has an average of 275 GPUs available per hour. See [get more GPUs](https://chtc.cs.wisc.edu/uw-research-computing/gpu-jobs/more-gpus/) for details on accessing backfill or the OSPool for GPU jobs. Most GPU jobs start within a few hours after submission, although multi-GPU jobs can take a day or more to match.
+
+During peak usage times (e.g., before machine learning conference deadlines), throughput can be limited to a few jobs running at the same time. Please plan ahead as we are unable to prioritize open capacity machines for specific researchers given demand. We highly encourage you to write your code so it works on both the CHTC pool and OSPool to enable the highest throughput at peak times.
 
 | GPU Name | Hardware Generation  
 (`GPUs_Capability`) | GPU Memory (VRAM)  
@@ -6594,100 +6652,94 @@ GPU types available only through backfill
 † The largest `gpus_minimum_memory` value that still matches this GPU. A higher value excludes it. A lower value also matches GPUs with less memory.  
 ‡ A MIG slice is part of one A100 GPU. It has 40 GB of memory but about 40% of the computing power of a full A100. Two slices share one A100.
 
-### Special GPU Lab Policies
+## Basic GPU submit file options
 
-**Jobs running on GPU Lab servers have time limits and job number limits (differing from CHTC defaults across the rest of the HTC System).**
+Add the following lines to your submit file to use GPUs and set the GPU job's characteristics. Only requesting the latest and greatest chips can be tempting, as these cards can run several times faster than previous generations. However, these chips are in high demand, so jobs may take a long time to match, ultimately leading to longer completion times when running many jobs. We find that users complete their jobs fastest when they allow their jobs to run on any chip that supports their work. If possible, write your code to run across GPU types and use [widely supported versions of CUDA](https://chtc.cs.wisc.edu/uw-research-computing/gpu-jobs/gpu-compatibility/).
 
-| Job type | Maximum runtime | Per-user limitation |
-| --- | --- | --- |
-| Short | 12 hrs | 2/3 of CHTC GPU Lab GPUs |
-| Medium | 24 hrs | 1/3 of CHTC GPU Lab GPUs |
-| Long | 7 days | up to 4 GPUs in use |
-
-### Interactive GPU jobs
-
-There are a certain number of slots in the GPU Lab reserved for interactive use. Learn more about [interactive GPU jobs](https://chtc.cs.wisc.edu/uw-research-computing/htc-interactive-gpu-jobs/).
-
-## B. Submit Jobs Using GPUs in CHTC
-
-### 1\. Choose GPU-Related Submit File Options
-
-The following options are needed in your HTCondor submit file in order to access the GPUs in the CHTC GPU Lab and beyond:
-
--   **Request GPUs (required)**: All jobs that use GPUs must request GPUs in their submit file (along with the usual requests for CPUs, memory, and disk).
+-   **Request GPUs (required):** All jobs that use GPUs must request GPUs in their submit file (along with the usual requests for CPUs, memory, and disk). The maximum number of GPUs that can be used in one job is 8-10, depending on the type of card.
     
-    ```
+    ```condor
     request_gpus = 1
     ```
     
--   **Indicate Job Type**: We have categorized three "types" of GPU jobs, characterized in the table [above](#special-gpu-lab-policies). Indicate which job type you would like to submit by using the submit file option below.
+-   **Specify job length (optional):** Set the maximum duration of your job as "short", "medium", or "long", based on the runtime limits in the [table above](#gpu-job-limits). If a job is not finished by the specified time, it will be evicted, put on hold, and any files not saved in a checkpoint will be lost. The shorter the job length, the more jobs you can run at once. The default is "medium".
     
-    ```
-    +GPUJobLength = "short" 
-    # Can also request "medium" or "long"
-    ```
-    
-    If you do not specify a job type, the `medium` job type will be used as the default. If your jobs will run in less than 12 hours, it is advantageous to indicate that they are "short" jobs because you will be able to have more jobs running at once.
-    
--   **Request Specific GPUs or CUDA Functionality (optional)**: If your software or code requires a certain "capability" of GPU (see table above) or a certain amount of memory you can request them with these submit file options:
-    
-    To request a certain range of capabilities:
-    
-    ```
-    gpus_minimum_capability = <version>
-    gpus_maximum_capability = <version>
+    ```condor
+    +GPUJobLength = "short"
     ```
     
-    To request a minimum amount of GPU memory:
+-   **Specify GPU memory (optional):** Set the minimum GPU memory (VRAM) _per card_ your job needs. Jobs receive the full VRAM of a card, except on cards divided into smaller [MIG slices](https://chtc.cs.wisc.edu/uw-research-computing/gpu-jobs/choose-gpu/). See the [table above](#available-gpus) for the VRAM of each card.
     
+    ```condor
+    gpus_minimum_memory = <quantity in MB>M
     ```
-    gpus_minimum_memory = <quantity in MB>
+    
+-   **Request a specific GPU hardware generation (optional):** Some software requires certain generations of GPU hardware (called "compute capability"). You can set the minimum and maximum generations. See the [table above](#available-gpus) for the compute capability of each card.
+    
+    ```condor
+    gpus_minimum_capability = <compute capability>
+    gpus_maximum_capability = <compute capability>
     ```
     
-    More information on these commands can be found in the [HTCondor manual](https://htcondor.readthedocs.io/en/latest/man-pages/condor_submit.html#gpus_minimum_capability).
+-   **Request a specific CUDA version (optional)**: CHTC's GPUs are made by NVIDIA and use the CUDA toolkit (which has an associated CUDA runtime of the same version number). Many software packages written for GPUs require you use a specific version of the CUDA toolkit, which requires the execute point it runs on to have specific NVIDIA drivers. To match to an execute point guaranteed to have everything needed to run your job, specify the CUDA toolkit version you are using. More information about compatibility between machine learning frameworks (e.g., PyTorch, TensorFlow, JAX) and our GPUs can be found [here](https://chtc.cs.wisc.edu/uw-research-computing/gpu-jobs/gpu-compatibility/).
     
-    It may be tempting to add requirements for specific GPU servers or types of GPU cards. However, when possible, it is best to write your code so that it can run across GPU types and without needing the latest version of CUDA.
-    
--   **Indicate Software or Data Requirements Using `requirements`**: If your data is large enough to use our `/staging` data system (see more information [here](https://chtc.cs.wisc.edu/uw-research-computing/file-avail-largedata/)), or you are using modules or other software in our shared `/software` system, include the needed requirements.
-    
--   **Indicate Shorter/Resumable Jobs**: if your jobs are shorter than 4-6 hours, or have the ability to checkpoint at least that frequently, we highly recommend taking advantage of the additional GPU servers in CHTC that can run these kind of jobs as backfill! Simply add the following option to your submit file:
-    
+    ```condor
+    gpus_minimum_runtime = <CUDA toolkit version you are using> #e.g., 12.4
     ```
+    
+-   **Run as backfill (optional, but recommended):** Lets your job also run on research group GPUs when their owners are not using them. These jobs can be interrupted, so use this with jobs that run in a few hours or less, or that [checkpoint](https://chtc.cs.wisc.edu/uw-research-computing/checkpointing/). See [Get more GPUs](https://chtc.cs.wisc.edu/uw-research-computing/gpu-jobs/more-gpus/).
+    
+    ```condor
     +is_resumable = true
     ```
     
-    For more information about the servers that you can run on with this option, and what it means to run your jobs as "backfill" see the section below on [Accessing Research Group GPUs](#1-access-research-group-gpus).
+-   **Use a container (optional, but recommended)**: A container bundles your software and its GPU libraries (such as CUDA), so your job runs the same way on any GPU server with suitable drivers, regardless of the version of CUDA installed on that server. You can use an existing image from Docker Hub or NVIDIA, or build your own with Apptainer. See [set up GPU software](https://chtc.cs.wisc.edu/uw-research-computing/gpu-jobs/software/) for how to choose or build a container.
     
--   **Complex GPU requirements**: if your jobs have more complex requirements than the capability and memory options shown above, you can use a more general submit file option `require_gpus` to construct a complex, custom requirement. Contact the facilitators at [chtc@cs.wisc.edu](mailto:chtc@cs.wisc.edu) if you believe you need to use this option.
+    ```condor
+    # A Docker image
+    container_image = docker://<image name>:<tag>    # e.g., docker://pytorch/pytorch:2.11.0-cuda12.8-cudnn9-devel
+    
+    # An Apptainer image in /staging
+    container_image = osdf:///chtc/staging/<path to your .sif file>    # e.g., osdf:///chtc/staging/b/bbadger/my-container.sif
+    
+    # Note: a submit file can only have one container_image line. 
+    ```
     
 
-### 2\. Sample Submit File
+## Sample submit file
 
-A sample submit file is shown below. There are also example submit files and job scripts in this [GPU Job Templates repository](https://github.com/CHTC/templates-GPUs) in CHTC's Github organization. This submit file is also suitable for [interactive GPU jobs](https://chtc.cs.wisc.edu/uw-research-computing/htc-interactive-gpu-jobs/).
+A sample submit file is shown below. There are also example submit files and job scripts in the [GPU Job Templates repository](https://github.com/CHTC/templates-GPUs) in CHTC's GitHub organization. This submit file also works for [interactive GPU jobs](https://chtc.cs.wisc.edu/uw-research-computing/gpu-jobs/interactive/).
 
-```
-# gpu-lab.sub
-# sample submit file for GPU Lab jobs
+```condor
+# gpu.sub
+# sample submit file for GPU jobs
 
-universe = vanilla
+# Software container (PyTorch 2.11 with CUDA 12.8)
+container_image = docker://pytorch/pytorch:2.11.0-cuda12.8-cudnn9-devel
+
+#Logging, output, and error files
 log = job_$(Cluster)_$(Process).log
-error = job_$(Cluster)_$(Process).err
 output = job_$(Cluster)_$(Process).out
-
-# Fill in with whatever executable you're using
-executable = run_gpu_job.sh
-#arguments = 
+error = job_$(Cluster)_$(Process).err
 
 should_transfer_files = YES
 when_to_transfer_output = ON_EXIT
-# Uncomment and add input files that are in /home
-# transfer_input_files = 
 
-# Uncomment and add custom requirements
-# requirements = 
+# The name of the executable you are running
+executable = run_gpu_job.sh
 
-+WantGPULab = true
+# Length of GPU job
 +GPUJobLength = "short"
+
+# Specific hardware generation and CUDA toolkit version your software needs.
+# These match the container above; see our GPU compatibility tool for others.
+gpus_minimum_capability = 7.5
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 12.4
+
+# Also run on backfill GPUs. Jobs can be interrupted, so checkpoint
+# jobs that run longer than a few hours.
++is_resumable = true
 
 request_gpus = 1
 request_cpus = 1
@@ -6697,122 +6749,1411 @@ request_disk = 1GB
 queue 1
 ```
 
-### 3\. Notes
+## Advanced GPU submit file options
 
-It is important to still request at least one CPU per job to do the processing that is not well-suited to the GPU.
+You can indicate advanced requirements for jobs with requirements lines. `requirements` describes properties of the machine and `require_gpus` describes properties of the individual GPUs. Each submit file can only have **one** `requirements` line and **one** `require_gpus` line. Attributes can be chained together with Boolean operators (`&&`, `||`). If you have questions on complex submit file options, please reach out to the facilitators.
 
-Note that HTCondor will make sure your job has access to the GPU; it will set the environment variable `CUDA_VISIBLE_DEVICES` to indicate which GPU(s) your code should run on. The environment variable will be read by CUDA to select the appropriate GPU(s). Your code should not modify this environment variable or manually select which GPU to run on, as this could result in two jobs sharing a GPU.
-
-It is possible to request multiple GPUs. Before doing so, make sure you're using code that can utilize multiple GPUs and then submit a test job to confirm success before submitting a bigger job. Also keep track of how long jobs are running versus waiting; the time you save by using multiple GPUs may be not worth the extra time that the job will likely wait in the queue.
-
-## C. GPU Capacity Beyond the CHTC GPU Lab
-
-The following resources are additional CHTC-accessible servers with GPUs. They do not have the special time limit policies or job limits of the GPU Lab. However, some of them are owned or prioritized by specific groups. The implications of this on job runtimes is noted in each section.
-
-Note that all GPU jobs need to include the `request_gpus` option in their submit file, even if they are not using the GPU Lab.
-
-### 1\. Access Research Group GPUs
-
-Certain GPU servers in CHTC are prioritized for the research groups that own them, but are available to run other jobs when not being used by their owners. When running on these servers, jobs forfeit our otherwise guaranteed runtime of 72 hours, and have the potential to be interrupted. However, for shorter jobs or jobs that have implemented self-checkpointing, this is not a drawback and allowing jobs to run on these additional servers opens up more capacity.
-
-Therefore, these servers are a good fit for GPU jobs that run in a few hours or less, or have implemented self-checkpointing (the capability to save progress to a file and restart from that progress). Use the `is_resumable` option shown above in the [list of submit file options](#1-choose-gpu-related-submit-file-options).
-
-### 2\. Use the `gzk` Servers
-
-These are servers that are similar to the GPU Lab severs with two important differences for running GPU jobs:
-
--   they do not have access to CHTC's large data `/staging` file system
--   they do not have Docker capability
-
-You do not need to do anything specific to allow jobs to run on these servers.
-
-### 3\. Using GPUs in CHTC's OSG Pool and the UW Grid
-
-CHTC, as a member of the [OSG Consortium](http://www.osg-htc.org/) can access GPUs that are available on the [OS Pool](https://osg-htc.org/about/open_science_pool/). CHTC is also a member of a campus computing network called the UW Grid, where groups on campus share computing capacity, including access to idle GPUs.
-
-See [this guide](https://chtc.cs.wisc.edu/uw-research-computing/scaling-htc/) to know whether your jobs are good candidates for the UW Grid or OS Pool and then get in touch with CHTC's Research Computing Facilitators to discuss details.
-
-## D. Using condor\_status to explore CHTC GPUs
-
-You can find out information about GPUs in CHTC through the `condor_status` command. All of our servers with GPUs have a `TotalGPUs` attribute that is greater than zero; thus we can query the pool to find GPU-enabled servers by running:
-
-```
-[alice@submit]$ condor_status -compact -constraint 'TotalGpus > 0'
+```condor
+requirements = 
+require_gpus = 
 ```
 
-To print out specific information about a GPU server and its GPUs, you can use the "auto-format" option for `condor_status` and the names of specific server attributes. In general, when querying attributes using `condor_status`, a "GPUs\_" prefix needs to be added to the attribute name. For example, the tables at the top of the guide can be mostly recreated using the attributes `Machine`, `TotalGpus`, `GPUs_DeviceName` and `GPUs_Capability`:
+-   **Indicate software or data storage requirements:** If your data is large enough to use our `/staging` data system (see [Manage large data in /staging](https://chtc.cs.wisc.edu/uw-research-computing/file-avail-largedata/)), or you are using modules or other software in our shared `/software` system, include the needed requirements.
+    
+    ```condor
+    requirements = (HasCHTCStaging == true) && (HasCHTCSoftware == true)
+    ```
+    
+-   **Indicate specific chips:** Your job may require specific GPU types due the capabilities of that generation, such as using double-precision computing (FP64) on the A100, H100, and H200 GPUs. To match by a specific chip, use the GPUs' `DeviceName`. To find the exact name of a chip, run the following command on the AP:
+    
+    ```shell
+    condor_status -constraint 'GPUs>0 && PrioritizedProjects==""&& BackfillSlot is undefined'  -af GPUs_DeviceName | sort | uniq 
+    ```
+    
+    Use those names in your submit file:
+    
+    ```condor
+    require_gpus = (DeviceName == "NVIDIA A100-SXM4-80GB") || (DeviceName == "NVIDIA H100 80GB HBM3") || (DeviceName == "NVIDIA H200") 
+    ```
+    
+    More information can be found in the documentation: [https://htcondor.readthedocs.io/en/latest/man-pages/htcondor-jdl.html#require\_gpus](https://htcondor.readthedocs.io/en/latest/man-pages/htcondor-jdl.html#require_gpus)
+    
+
+## Related pages
+
+-   [GPU software](https://chtc.cs.wisc.edu/uw-research-computing/gpu-jobs/software/)
+-   [Choose and size your GPU](https://chtc.cs.wisc.edu/uw-research-computing/gpu-jobs/choose-gpu/)
+-   [Checkpoint jobs](https://chtc.cs.wisc.edu/uw-research-computing/checkpointing/)
+
+---
+
+Source: https://chtc.cs.wisc.edu/uw-research-computing/gpu-jobs/software/
+
+# Set Up GPU Software
+
+## Software Environment
+
+Using a GPU to accelerate your code requires using software and packages that were designed to take advantage of GPU hardware. Popular machine learning frameworks (e.g., PyTorch, JAX, TensorFlow), programming languages (e.g., Julia via CUDA.jl, C++ via CUDA), data science libraries (e.g., RAPIDS, CuPy), and scientific computing applications (e.g., COMSOL, GROMACS, OpenFOAM, LAMMPS) provide dedicated GPU packages. Many of these tools also have CPU-only versions, so ensure you install the GPU-enabled versions. We provide some example [GPU jobs and workflows on CHTC in GitHub](https://github.com/CHTC/templates-GPUs).
+
+We recommend your script verifies it is running on a GPU, as some packages will fall back on CPUs when a GPU is not found, which can cause your script to run very slowly or not at all. The command `nvidia-smi` may not be available within your container, so instead verify within using a method within your software or to check the version of your software. For example, with PyTorch:
+
+```python3
+import torch
+print(torch.cuda.is_available())
+```
+
+### Use a container (recommended!)
+
+We recommend that you use a Docker or Apptainer container to set up your software environment, as they are highly portable, customizable, and reproducible.
+
+Many developers publish base Docker container images that come pre-installed with everything needed to run on a GPU on [Docker Hub](https://hub.docker.com/). For security, you should generally look for pre-made official images from a verified publisher. NVIDIA also publishes [containers optimized for its GPUs](https://catalog.ngc.nvidia.com/?topTech=container).
+
+To install your own software into a pre-made container, follow our guides on building containers with [Apptainer on CHTC servers](https://chtc.cs.wisc.edu/uw-research-computing/apptainer-build/) or with [Docker on your own computer](https://chtc.cs.wisc.edu/uw-research-computing/docker-build/). You can also come to office hours to work with a facilitator to build a container. Our [GitHub](https://github.com/CHTC/templates-GPUs/tree/master/containers) has some recipes for GPU containers.
+
+### Compiled code
+
+You can use our usual methods of creating a portable installation of a software package (as in our R and Python guides) to run on GPUs. Most of our build servers and GPU servers have copies of the CUDA runtime that you can use to compile code. To get onto one of these servers, submit an interactive job, following the instructions in our [interactive job guide](https://chtc.cs.wisc.edu/uw-research-computing/inter-submit/), or submit a GPU job submit file with the interactive flag for `condor_submit`. Once on a build or GPU server, see which CUDA versions are available by looking at the path `/usr/local/cuda-*`.
+
+We strongly recommend software installation strategies that include the CUDA runtime in the final installed code, so that jobs can run on servers even if a different version of the CUDA runtime is installed (or there is no runtime at all). For compiled code, look for flags that enable static linking, or use a container.
+
+## GPU architectures, software development kits, and drivers
+
+GPUs often have a specific set of software requirements in order to function as intended. Identifying these requirements can be confusing and the errors caused by mismatches can be hard to diagnose. To help you with this process, we've created a tool:
+
+[GPU compatibility tool](https://chtc.cs.wisc.edu/uw-research-computing/gpu-jobs/gpu-compatibility/)
+
+All of the GPUs hosted on CHTC are made by NVIDIA, who also make the software development kit "CUDA toolkit" most often used to interact with the GPUs. The compatibility issues can arise because
+
+-   A specific version of the CUDA toolkit requires a driver that can run it.
+-   Drivers are backwards compatible but not always forwards compatible without additional software, meaning that a driver has a maximum CUDA toolkit version it can support.
+-   New chip generations may drop support for old CUDA versions.
+
+Altogether, the effect is to limit GPU usage to a window of compatibility for CUDA version, drivers, and GPU generation.
+
+We have tested every major version of the machine learning frameworks PyTorch, JAX, and TensorFlow against the GPUs and drivers in our pool, and we've used the results to create the compatibility tool above.
+
+## Related pages
+
+-   [Use Apptainer containers](https://chtc.cs.wisc.edu/uw-research-computing/apptainer-htc/)
+-   [Use Docker containers](https://chtc.cs.wisc.edu/uw-research-computing/docker-jobs/)
+-   [GPU compatibility tool](https://chtc.cs.wisc.edu/uw-research-computing/gpu-jobs/gpu-compatibility/)
+-   [Machine learning jobs](https://chtc.cs.wisc.edu/uw-research-computing/machine-learning-htc/)
+
+---
+
+Source: https://chtc.cs.wisc.edu/uw-research-computing/gpu-jobs/choose-gpu/
+
+# Choose and Size Your GPU
+
+Requesting resources for GPU-accelerated software can be much more complicated than for CPU-only programs. This page is intended to provide guidance on matching your GPU-job to the correct resources on our system. If you have questions, please come to office hours and talk with a facilitator.
+
+A few important definitions:
+
+CPU
+
+A computer's general-purpose processor. In GPU jobs, CPUs run your main program, load and prepare data, and send work to the GPU.
+
+GPU
+
+A processor that does many simple calculations at the same time. This makes it much faster than a CPU for tasks like training AI models and some scientific simulations.
+
+Memory (RAM)
+
+The computer's working memory, used by the CPUs. It holds your program and the data waiting to be sent to the GPU.
+
+GPU memory (VRAM)
+
+The GPU's own memory. It holds the model and the data the GPU is working on. If your job needs more VRAM than the GPU has, it usually fails rather than slowing down.
+
+Disk
+
+Storage space for your input files, outputs, containers, and model files while your job runs.
+
+### Choose your CPU, memory, and disk requests
+
+**CPUs:** GPU code often requires at least one CPU core to load data onto the GPU, coordinate work within a program, and handle preprocessing. Keeping a GPU busy can require many CPU cores, sometimes 20 or more. Determining the number of CPUs your job needs requires some trial and error. All of CHTC's machines and many of the slots on the OSPool have at least 4 CPUs per GPU, so this is often a good starting spot. After your job, check you `log` file table to see how much of your GPU and CPU request was used. If all of your CPUs were used and the GPU utilization was low, increase the number of CPUs. If your GPU was full but you did not use all of the CPUs, reduce the requested number of CPUs. If both are nearly fully used, you have likely found a good balance for your job.
+
+**Memory:** Your job's RAM holds the software, the data waiting to go to the GPU, and anything your code keeps on the CPU. The model's working memory stays on the GPU. For most jobs, RAM needs are less than the VRAM they use. You can usually request a few GB for the software plus the data your job holds in memory. Your job needs more if it loads a whole dataset into memory instead of reading it in batches, loads the full model into RAM before moving it to the GPU, or keeps part of the model on the CPU (e.g., some mixture-of-experts models).
+
+**Disk:** Disk space must be sufficient to fit data, checkpoints, model weights (for AI work), and containers. These can quickly reach 100s of GB.
+
+### What is a reasonable resource request?
+
+On your AP, you can run the command `gpu-inventory` to see the number of CPUs, amount of memory, and disk space each type of GPU node along with how many nodes of that type we have. We also list the average of each resource per GPU to give you a sense of scale of what resources you can request on these machines. CPUs, memory, and disk space are divided between all of the jobs on that machine, so requesting more than the average per GPU may mean your jobs will wait longer in the queue for those resources to become available. The smaller your request, the faster it will match and the more that can run concurrently.
 
 ```
-[alice@submit]$ condor_status -constraint 'Gpus > 0' \
+[bbadger@ap2001]$ gpu-inventory
+
+== CHTC open capacity GPU machines ==
+Count  GPU Type                           GPUs  CPUs  Avg. CPUs  Memory   Avg. Memory  VRAM  Disk  Compute
+                                                        per GPU    (GB)  per GPU (GB)  (GB)  (TB)  Cap.
+    2  NVIDIA GB10                           1    20         20     118           119   122   3.3  12.1
+    2  NVIDIA RTX PRO 6000 Blackwell         8    48          6     752            94    95  27.9  12.0
+    1  NVIDIA H100 80GB HBM3                 8   160         20    2012           252    79  27.9  9.0
+    5  NVIDIA H200                           8   192         24    1003           125   140  27.9  9.0
+...
+```
+
+## Choose which types of GPUs to use
+
+For some workloads, the type of GPU matters. GPUs with a tensor core can speed deep learning algorithms whereas those with a ray tracing core (e.g., on the RTX cards) can be used with rendering and some simulations. Some scientific software requires specific floating-point precision support, such as FP64 versus FP16/BF16. Specific versions of popular machine learning frameworks (e.g., PyTorch, TensorFlow, and JAX) can require certain generations of GPU hardware, driver versions, and CUDA version. See our page on [GPU compatibility](https://chtc.cs.wisc.edu/uw-research-computing/gpu-jobs/gpu-compatibility/) for more information. Instructions on how to request certain cards can be found on the [quickstart guide](https://chtc.cs.wisc.edu/uw-research-computing/gpu-jobs/quickstart/).
+
+As with all jobs, smaller resource requests enable you to run your job on more machines. This is particularly true of GPUs. High-end GPUs, like the H200s, can run some tasks several times faster than older hardware. However, these cards are in high-demand from jobs that need high VRAM (80 GB or more), so requesting just those cards can mean waiting in the queue for a long time. If your job can run on GPUs with less VRAM, you may be able to run on many more GPUs at once and finish your work faster. Profiling your code to reduce VRAM usage so it can run on more GPUs is often worth the effort. After a test run, check your log files to see whether the resources you requested were the right size for your job. In general, ask for the least specific GPU requirements that will work. When possible, write your code so that it can run across GPU types and does not need the latest version of CUDA.
+
+CHTC's open capacity GPUs are available to any user of the high throughput computing system. Researchers also own GPUs on CHTC. When these cards are not in use by their owners, your jobs can run on them if you opt in as backfill. CHTC users can also access GPUs on the [OSPool](https://osg-htc.org/about/open_science_pool/), which has an average of 275 GPUs available per hour.
+
+| GPU Name | Hardware Generation  
+(`GPUs_Capability`) | GPU Memory (VRAM)  
+(`gpus_minimum_memory`)† | Number of GPUs |
+| --- | --- | --- | --- |
+| Open capacity | Backfill | Total |
+| --- | --- | --- |
+| RTX PRO 6000 | 12.0 | `94 GB` | 12 | 20 | 32 |
+| H200 | 9.0 | `139 GB` | 34 | 26 | 60 |
+| H100 80GB | 9.0 | `79 GB` | 8 | 8 | 16 |
+| L40 | 8.9 | `44 GB` | 27 | 57 | 84 |
+| L40S | 8.9 | `44 GB` | 22 | 82 | 104 |
+| A100 80GB | 8.0 | `79 GB` | 16 | 12 | 28 |
+| A100 40GB | 8.0 | `39 GB` | 8 | 20 | 28 |
+| A100 80GB, MIG slice (3g.40gb)‡ | 8.0 | `39 GB` | 8 | 0 | 8 |
+| Quadro RTX 8000 | 7.5 | `47 GB` | 1 | 0 | 1 |
+| RTX 2080 Ti | 7.5 | `10 GB` | 19 | 16 | 35 |
+| P100 16GB | 6.0 | `15 GB` | 4 | 4 | 8 |
+| Total, all GPU types | 159 | 270 | 429 |
+
+GPU types available only through backfill
+
+| GPU Name | Capability | Memory† | GPUs |
+| --- | --- | --- | --- |
+| H200 NVL | 9.0 | `139 GB` | 4 |
+| A40 | 8.6 | `44 GB` | 8 |
+| A30 | 8.0 | `23 GB` | 8 |
+| Quadro RTX 6000 | 7.5 | `23 GB` | 1 |
+| GTX 1080 Ti | 6.1 | `10 GB` | 4 |
+| Total | 25 |
+
+† The largest `gpus_minimum_memory` value that still matches this GPU. A higher value excludes it. A lower value also matches GPUs with less memory.  
+‡ A MIG slice is part of one A100 GPU. It has 40 GB of memory but about 40% of the computing power of a full A100. Two slices share one A100.
+
+## Estimate the GPU memory (VRAM) you need
+
+If your software exceeds the amount of VRAM a GPU has, the job often fails, rather than run slowly like it would on a CPU-only system. For AI tasks, GPUs need to have enough VRAM to fit a model's weights and additional information depending on the task. Every model has a number of parameters encoded at a certain level of precision. The higher the number of parameters or the higher the precision, the larger the model. Common precision formats you may see and the number of bytes can be found in the table.
+
+| Bits per parameter | Bytes per parameter | Common formats | Typical use |
+| --- | --- | --- | --- |
+| 4 | 0.5 | INT4, FP4, NF4, Q4\_K\_M | Quantized models for inference; most common on consumer GPUs |
+| 6 | 0.75 | FP6, Q6\_K | Quantized models for inference; closer to full quality |
+| 8 | 1 | FP8, INT8 | Fast inference; training on H100 and newer GPUs |
+| 16 | 2 | FP16, BF16 | Most training and inference |
+| 32 | 4 | FP32, TF32 | Optimizer states and master weights in training |
+| 64 | 8 | FP64 | Scientific simulations; rarely used for AI |
+
+To calculate the size of a model, multiply the number of parameters by the bytes per parameter. For example, a 1-billion-parameter model encoded at FP8 needs 1,000,000,000 parameters × 1 byte per parameter = 1 GB of VRAM for its weights.
+
+The minimum amount of VRAM you must request in your job (`gpus_minimum_memory` in MB) depends on the task. **Consult the following sections to see how different types of work affect the VRAM determination.**
+
+### AI Inference
+
+Inference is using a pre-trained model (e.g., large language model (LLM)) to analyze your data, answer prompts, make predictions, or generate output. The VRAM an inference job needs is roughly:
+
+**VRAM ≈ model weights + key-value cache + overhead**
+
+-   **Model weights:** Multiply the number of parameters by the bytes per parameter (table above) or add up the `.safetensors` file sizes on the model's [Hugging Face](https://huggingface.co/) page.
+    
+-   **Key-value (KV) cache:** As a model reads and writes text, it stores the results in the KV cache, which grows with context length (tokens in the prompt and response) and the number of prompts run at once:
+    
+    KV cache (bytes) = 2 × layers × KV heads × head dimension × bytes per value × context length × prompts
+    
+    For models from [Hugging Face](https://huggingface.co/), you can find this information in the model's `config.json` file under the fields `num_hidden_layers`, `num_key_value_heads` and `head_dim` (or `hidden_size` ÷ `num_attention_heads`).
+    
+-   **Overhead:** Add 1–2 GB for CUDA and other working memory.
+    
+
+For example: Llama 3.1 8B in BF16 with an 8K-token context: 16 GB + 1 GB + 2 GB ≈ 19 GB (19,000 MB), so you should add to your submit file:
+
+```condor
+  gpus_minimum_memory = 20000M
+```
+
+### AI training and fine-tuning
+
+Training builds a model from scratch by updating all of its parameters over many passes through your data, which is broken into small groups called batches. Fine-tuning takes a pre-trained model and trains it further on your data or task. Both need much more VRAM than inference. Besides the weights, the GPU holds gradients (how much each parameter should change), optimizer states (the optimizer's running memory of past updates), and activations (intermediate results kept for each batch).
+
+**VRAM ≈ weights + gradients + optimizer states + activations + overhead**
+
+-   **Weights, gradients and optimizer states:** About 16 bytes total for each parameter, assuming the common setup of mixed-precision training—weights and gradients in 16-bit, plus a 32-bit copy of the weights—with the Adam optimizer, which keeps two 32-bit running averages per parameter.
+-   **Activations:** These grow with batch and input size, making them hard to pre-calculate. Start with a test job on a small batch to measure. Doubling the batch size roughly doubles the activation memory.
+-   **Overhead:** Add 1–2 GB for CUDA and other working memory.
+
+How much you train decides which formula applies:
+
+-   **Training from scratch and full fine-tuning** update every parameter, so they need the full 16 bytes per parameter. A 1 billion parameter model needs about 16 GB before activations; a 7 billion parameter model needs about 112 GB.
+-   **Parameter-efficient fine-tuning**, such as low-rank adaption (LoRA), freezes the original model and trains a small set of added parameters (usually under 1% of the model). VRAM must hold the model weights at full precision (16-bit) plus activations plus overhead. Quantized LoRA (QLoRA) loads the frozen model at 4-bit, so a 7 billion parameter model can be fine-tuned on a single 16–24 GB GPU.
+
+For example: LoRA fine-tuning Llama 3.1 8B in BF16 with a small batch: 16 GB + 1 GB + 6 GB + 2 GB ≈ 25 GB (25,000 MB), so you should add to your submit file:
+
+```condor
+gpus_minimum_memory = 25000M
+```
+
+## Use multiple GPUs
+
+You may find after calculating your software's VRAM requirement that you need to use more than one GPU to fit everything. Requesting multiple GPUs is as simple as increasing `request_gpus` to the number you need. Depending on the card, you can request up to 8-10 GPUs. You get the full VRAM allocation of each card you request, so you may also be able to use several cards in place of one large card.
+
+Requesting more GPUs does not split the work automatically and requires your software to be written to use more than one GPU. For example, in PyTorch, look for `DistributedDataParallel`, `torchrun`, Hugging Face `accelerate`, or a `device_map="auto"` setting when the model loads. If you are not sure, run a short test with 2 GPUs and check the GPU usage in your job's `log` file. If it reports about one GPU's worth of use, your code is only using one GPU.
+
+An additional factor to consider when using multiple GPUs is how fast the cards can share data with each other. All of the GPUs in a job are on the same server, but they may be connected by the server's standard connection (PCIe) or by NVIDIA's much faster direct link between cards (NVLink). This matters most for jobs that split one model across several GPUs, because the cards exchange data at every step. Jobs that keep a full copy of the model on each GPU and only combine results occasionally, or that run independent work on each GPU, are much less affected. If your job splits a model across GPUs, consider requesting GPUs that have NVLink, such as the H100s, the H200s, and most A100s. Run a short test on both kinds of GPUs to see whether the difference matters for your job. You may wait much longer to use a node with an NVLink than one without, so you may still complete your job earlier by letting it use the first available node regardless of whether it has NVLink.
+
+### Use partial GPUs (MIG)
+
+Some of our larger GPUs are divided into smaller, independent slices using NVIDIA's Multi-Instance GPU (MIG) feature. Each slice works like its own smaller GPU, with a fixed share of the card's VRAM. Your job can match a slice if its `gpus_minimum_memory` is no larger than the slice's VRAM. You should still use `request_gpus = 1`.
+
+## Explore CHTC's GPUs with condor\_status
+
+You can find more information about GPUs and their machines in CHTC with the `condor_status` command:
+
+```
+[bbucky@submit]$ condor_status -compact -gpus
+```
+
+To print specific information about a GPU server and its GPUs, use the "auto-format" option for `condor_status` and the names of specific server attributes. When querying attributes with `condor_status`, add a `GPUs_` prefix to the attribute name. For example, the table above can be mostly recreated with the attributes `Machine`, `TotalGpus`, `GPUs_DeviceName` and `GPUs_Capability`:
+
+```
+[bbucky@submit]$ condor_status -gpus \
                 -af Machine TotalGpus GPUs_DeviceName GPUs_Capability
 ```
 
-In addition, HTCondor tracks other GPU-related attributes for each server, including:
+HTCondor also tracks other GPU-related attributes for each server, including:
 
 | Attribute | Explanation |
 | --- | --- |
 | `Gpus` | Number of GPUs in an individual job slot on a server (one server can be divided into slots to run multiple jobs). |
 | `TotalGPUs` | The total number of GPUs on a server. |
+| `Cpus` | Number of CPUs in the slot. Compare with `Gpus` to see the CPUs available per GPU. |
+| `Memory` | Memory (RAM) in the slot, in MB. |
+| `Disk` | Disk space in the slot, in KB. |
+| `PrioritizedProjects` | The research groups that own the server. Empty for CHTC's open capacity GPUs. |
+| `BackfillSlot` | `true` on backfill slots, which only run jobs with `+is_resumable = true`. |
 | (`GPUs_`)`DeviceName` | The type of GPU card. |
-| (`GPUs_`)`Capability` | Represents various capabilities of the GPU. Can be used as a proxy for the GPU card type when requiring a specific type of GPU. [Wikipedia](https://en.wikipedia.org/wiki/CUDA#GPUs_supported) has a table showing the compute capability for specific GPU architectures and cards. More details on what the capability numbers mean can be found on the [NVIDIA website](https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#compute-capabilities). |
+| (`GPUs_`)`Capability` | The GPU's compute capability, NVIDIA's version number for its hardware generation (e.g., 8.0 for the A100). Used by `gpus_minimum_capability` and `gpus_maximum_capability`. |
 | (`GPUs_`)`DriverVersion` | **Not** the version of CUDA on the server or the NVIDIA driver version, but the maximum CUDA runtime version supported by the NVIDIA driver on the server. |
-| (`GPUs_`)`GlobalMemoryMb` | Amount of memory available on the GPU card. |
+| (`GPUs_`)`GlobalMemoryMb` | The GPU's memory (VRAM) in MB. Used by `gpus_minimum_memory`. |
 
-## E. Prepare Software Using GPUs
+## Related pages
 
-Before using GPUs in CHTC you should ensure that the use of GPUs will actually help your program run faster. This means that the code or software you are using has the special programming required to use GPUs and that your particular task will use this capability.
-
-If this is the case, there are several ways to run GPU-enabled software in CHTC:
-
-> **Machine Learning**  
-> For those using machine learning code specifically, we have a guide with more specific recommendations here: [Run Machine Learning Jobs on HTC](https://chtc.cs.wisc.edu/uw-research-computing/machine-learning-htc/)
-
-### 1\. Compiled Code
-
-You can use our conventional methods of creating a portable installation of a software package (as in our R/Python guides) to run on GPUs. Most of our build servers or GPU servers have copies of the CUDA Runtime that can be used to compile code. To access these servers, submit an interactive job, following the instructions in our [Build Job Guide](https://chtc.cs.wisc.edu/uw-research-computing/inter-submit/) or by submitting a GPU job submit file with the interactive flag for `condor_submit`. Once on a build or GPU server, see what CUDA versions are available by looking at the path `/user/local/cuda-*`.
-
-Note that we strongly recommend software installation strategies that incorporate the CUDA runtime into the final installed code, so that jobs are able to run on servers even if a different version of the CUDA runtime is installed (or there's no runtime at all!). For compiled code, look for flags that enable static linking or use one of the solutions listed below.
-
-### 2\. Docker
-
-CHTC's GPU servers have "nvidia-docker" installed, a specific version of Docker that integrates Docker containers with GPUs. If you can find or create a Docker image with your software that is based on the nvidia-docker container, you can use this to run your jobs in CHTC. See our [Docker guide](https://chtc.cs.wisc.edu/uw-research-computing/docker-jobs/) for how to use Docker in CHTC.
-
-Currently we recommend using ["nvidia/cuda" containers with a tag beginning with "12.1.1-devel"](https://hub.docker.com/r/nvidia/cuda/tags?page=1&name=12.1.1-devel) for best integration with our system.
+-   [GPU quick start](https://chtc.cs.wisc.edu/uw-research-computing/gpu-jobs/quickstart/)
 
 ---
 
-Source: https://chtc.cs.wisc.edu/uw-research-computing/htc-interactive-gpu-jobs/
+Source: https://chtc.cs.wisc.edu/uw-research-computing/gpu-jobs/gpu-compatibility/
+
+# Find compatible GPUs
+
+The software you run on a GPU, such as a language model, an image classifier, or a protein structure tool, frequently depends on a machine learning framework like PyTorch, TensorFlow, or JAX. Each release of these frameworks is built for a specific range of GPUs and needs a minimum NVIDIA driver to run. If your job lands on a machine with GPUs or drivers outside that range, it may crash with an error such as `no kernel image is available for execution on the device` or `CUDA driver version is insufficient for CUDA runtime version`. It may also run but take far longer than usual. If you are not sure which framework your software uses, check its installation instructions, its requirements file, or its model page (e.g., most Hugging Face models use PyTorch).
+
+In the table below, select your framework, its version, and the CUDA toolkit version you are using in the table below to see how many and what type of GPUs can run your software. Then copy the lines it gives you into your submit file, and HTCondor will only send your job to GPUs that can run it. We also provide the container image we used for testing and other notes.
+
+Framework
+
+PyTorch
+
+Framework
+
+PyTorch version
+
+PyTorch version
+
+CUDA toolkit
+
+12.6
+
+CUDA toolkit
+
+Runs on 128 GPUs (7 of 9 models)
+
+-   RTX PRO 6000 Blackwell Server Edition
+    
+-   H200
+    
+-   L40S
+    
+-   L40
+    
+-   H100
+    
+-   A100
+    
+-   RTX 2080 Ti
+    
+-   RTX 8000
+    
+-   P100
+    
+
+Add to your submit file for PyTorch 2.14.x with CUDA toolkit 12.6
+
+```
+request_gpus = 1
+gpus_minimum_capability = 7.5
+gpus_maximum_capability = 9.0
+gpus_minimum_runtime = 12.4
+```
+
+On compute capability 6.0 (P100), everything we tested worked except torch.compile. Those GPUs are left out of the lines above. If your code doesn't use torch.compile, it can run there too.
+
+Compute capability 7.5 to 9.0. Tested with `docker://pytorch/pytorch:2.14.1-cuda12.6-cudnn9-devel`.
+
+## All versions
+
+Every version and CUDA toolkit combination we have tested, with the GPUs it runs on and the same submit file lines the picker above gives you. Select a framework to show its table. Add `request_gpus = 1` (or more) as well.
+
+## 
+
+| Version | CUDA toolkit | GPUs it runs on | Submit file lines |
+| --- | --- | --- | --- |
+| 2.14.x | 13.2 | **46 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S | 
+```
+gpus_minimum_capability = 8.9
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 13.1
+```
+
+ |
+| 13.0 | **46 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S | 
+
+```
+gpus_minimum_capability = 8.9
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 13.1
+```
+
+ |
+| 12.6 | **128 GPUs**H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000 | 
+
+```
+gpus_minimum_capability = 7.5
+gpus_maximum_capability = 9.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: On compute capability 6.0 (P100), everything we tested worked except torch.compile. Those GPUs are left out of the lines above. If your code doesn't use torch.compile, it can run there too. |
+| 2.13.x | 13.2 | **46 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S | 
+
+```
+gpus_minimum_capability = 8.9
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 13.1
+```
+
+ |
+| 13.0 | **46 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S | 
+
+```
+gpus_minimum_capability = 8.9
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 13.1
+```
+
+ |
+| 12.6 | **128 GPUs**H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000 | 
+
+```
+gpus_minimum_capability = 7.5
+gpus_maximum_capability = 9.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: On compute capability 6.0 (P100), everything we tested worked except torch.compile. Those GPUs are left out of the lines above. If your code doesn't use torch.compile, it can run there too. |
+| 2.12.x | 13.2 | **46 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S | 
+
+```
+gpus_minimum_capability = 8.9
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 13.1
+```
+
+ |
+| 13.0 | **46 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S | 
+
+```
+gpus_minimum_capability = 8.9
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 13.1
+```
+
+ |
+| 12.6 | **128 GPUs**H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000 | 
+
+```
+gpus_minimum_capability = 7.5
+gpus_maximum_capability = 9.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: On compute capability 6.0 (P100), everything we tested worked except torch.compile. Those GPUs are left out of the lines above. If your code doesn't use torch.compile, it can run there too. |
+| 2.11.x | 13.0 | **46 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S | 
+
+```
+gpus_minimum_capability = 8.9
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 13.1
+```
+
+ |
+| 12.8 | **140 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000 | 
+
+```
+gpus_minimum_capability = 7.5
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 12.4
+```
+
+ |
+| 12.6 | **128 GPUs**H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000 | 
+
+```
+gpus_minimum_capability = 7.5
+gpus_maximum_capability = 9.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: On compute capability 6.0 (P100), everything we tested worked except torch.compile. Those GPUs are left out of the lines above. If your code doesn't use torch.compile, it can run there too. |
+| 2.10.x | 13.0 | **125 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S, L40, H100, A100 | 
+
+```
+gpus_minimum_capability = 8.0
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 12.8
+```
+
+Note: On drivers older than CUDA 13.0, this worked only because the tested image includes NVIDIA's forward-compatibility libraries, which work on datacenter GPUs only. If you install it another way, such as pip or conda, add the cuda-compat package or use gpus\_minimum\_runtime = 13.0. |
+| 12.8 | **130 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000 | 
+
+```
+gpus_minimum_capability = 7.5
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 12.8
+```
+
+ |
+| 12.6 | **118 GPUs**H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000 | 
+
+```
+gpus_minimum_capability = 7.5
+gpus_maximum_capability = 9.0
+gpus_minimum_runtime = 12.8
+```
+
+Note: On compute capability 6.0 (P100), everything we tested worked except torch.compile. Those GPUs are left out of the lines above. If your code doesn't use torch.compile, it can run there too. |
+| 2.9.x | 13.0 | **125 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S, L40, H100, A100 | 
+
+```
+gpus_minimum_capability = 8.0
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 12.8
+```
+
+Note: On drivers older than CUDA 13.0, this worked only because the tested image includes NVIDIA's forward-compatibility libraries, which work on datacenter GPUs only. If you install it another way, such as pip or conda, add the cuda-compat package or use gpus\_minimum\_runtime = 13.0. |
+| 12.8 | **130 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000 | 
+
+```
+gpus_minimum_capability = 7.5
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 12.8
+```
+
+ |
+| 12.6 | **118 GPUs**H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000 | 
+
+```
+gpus_minimum_capability = 7.5
+gpus_maximum_capability = 9.0
+gpus_minimum_runtime = 12.8
+```
+
+Note: On compute capability 6.0 (P100), everything we tested worked except torch.compile. Those GPUs are left out of the lines above. If your code doesn't use torch.compile, it can run there too. |
+| 2.8.x | 12.9 | **125 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S, L40, H100, A100 | 
+
+```
+gpus_minimum_capability = 8.0
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 12.8
+```
+
+Note: Can't use the GPU on compute capability 7.5 (RTX 2080 Ti) with a driver for CUDA 12.8: the image includes NVIDIA's forward-compatibility library for its newer CUDA, which works only on datacenter GPUs, so CUDA fails to start (error 804). Those GPUs need a driver for this image's CUDA version or newer. |
+| 12.8 | **130 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000 | 
+
+```
+gpus_minimum_capability = 7.5
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 12.8
+```
+
+ |
+| 12.6 | **118 GPUs**H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000 | 
+
+```
+gpus_minimum_capability = 7.5
+gpus_maximum_capability = 9.0
+gpus_minimum_runtime = 12.8
+```
+
+Note: On compute capability 6.0 (P100), everything we tested worked except torch.compile. Those GPUs are left out of the lines above. If your code doesn't use torch.compile, it can run there too. |
+| 2.7.x | 12.8 | **130 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000 | 
+
+```
+gpus_minimum_capability = 7.5
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 12.8
+```
+
+ |
+| 12.6 | **118 GPUs**H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000 | 
+
+```
+gpus_minimum_capability = 7.5
+gpus_maximum_capability = 9.0
+gpus_minimum_runtime = 12.8
+```
+
+Note: On compute capability 6.0 (P100), everything we tested worked except torch.compile. Those GPUs are left out of the lines above. If your code doesn't use torch.compile, it can run there too. |
+| 11.8 | **128 GPUs**H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000 | 
+
+```
+gpus_minimum_capability = 7.5
+gpus_maximum_capability = 9.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: On compute capability 6.0 (P100), everything we tested worked except torch.compile. Those GPUs are left out of the lines above. If your code doesn't use torch.compile, it can run there too. |
+| 2.6.x | 12.6 | **118 GPUs**H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000 | 
+
+```
+gpus_minimum_capability = 7.5
+gpus_maximum_capability = 9.0
+gpus_minimum_runtime = 12.8
+```
+
+Note: On compute capability 6.0 (P100), everything we tested worked except torch.compile. Those GPUs are left out of the lines above. If your code doesn't use torch.compile, it can run there too. |
+| 12.4 | **128 GPUs**H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000 | 
+
+```
+gpus_minimum_capability = 7.5
+gpus_maximum_capability = 9.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: On compute capability 6.0 (P100), everything we tested worked except torch.compile. Those GPUs are left out of the lines above. If your code doesn't use torch.compile, it can run there too. |
+| 11.8 | **128 GPUs**H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000 | 
+
+```
+gpus_minimum_capability = 7.5
+gpus_maximum_capability = 9.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: On compute capability 6.0 (P100), everything we tested worked except torch.compile. Those GPUs are left out of the lines above. If your code doesn't use torch.compile, it can run there too. |
+| 2.5.x | 12.4 | **128 GPUs**H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000 | 
+
+```
+gpus_minimum_capability = 7.5
+gpus_maximum_capability = 9.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: On compute capability 6.0 (P100), everything we tested worked except torch.compile. Those GPUs are left out of the lines above. If your code doesn't use torch.compile, it can run there too. |
+| 12.1 | **128 GPUs**H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000 | 
+
+```
+gpus_minimum_capability = 7.5
+gpus_maximum_capability = 9.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: On compute capability 6.0 (P100), everything we tested worked except torch.compile. Those GPUs are left out of the lines above. If your code doesn't use torch.compile, it can run there too. |
+| 11.8 | **128 GPUs**H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000 | 
+
+```
+gpus_minimum_capability = 7.5
+gpus_maximum_capability = 9.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: On compute capability 6.0 (P100), everything we tested worked except torch.compile. Those GPUs are left out of the lines above. If your code doesn't use torch.compile, it can run there too. |
+| 2.4.x | 12.4 | **128 GPUs**H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000 | 
+
+```
+gpus_minimum_capability = 7.5
+gpus_maximum_capability = 9.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: On compute capability 6.0 (P100), everything we tested worked except torch.compile. Those GPUs are left out of the lines above. If your code doesn't use torch.compile, it can run there too. |
+| 12.1 | **128 GPUs**H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000 | 
+
+```
+gpus_minimum_capability = 7.5
+gpus_maximum_capability = 9.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: On compute capability 6.0 (P100), everything we tested worked except torch.compile. Those GPUs are left out of the lines above. If your code doesn't use torch.compile, it can run there too. |
+| 11.8 | **128 GPUs**H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000 | 
+
+```
+gpus_minimum_capability = 7.5
+gpus_maximum_capability = 9.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: On compute capability 6.0 (P100), everything we tested worked except torch.compile. Those GPUs are left out of the lines above. If your code doesn't use torch.compile, it can run there too. |
+| 2.3.x | 12.1 | **128 GPUs**H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000 | 
+
+```
+gpus_minimum_capability = 7.5
+gpus_maximum_capability = 9.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: On compute capability 6.0 (P100), everything we tested worked except torch.compile. Those GPUs are left out of the lines above. If your code doesn't use torch.compile, it can run there too. |
+| 11.8 | **128 GPUs**H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000 | 
+
+```
+gpus_minimum_capability = 7.5
+gpus_maximum_capability = 9.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: On compute capability 6.0 (P100), everything we tested worked except torch.compile. Those GPUs are left out of the lines above. If your code doesn't use torch.compile, it can run there too.Note: On compute capability 12.0 (RTX PRO 6000 Blackwell Server Edition), everything we tested worked except torch.compile and torchaudio's GPU mel spectrogram. Those GPUs are left out of the lines above. If your code doesn't use torch.compile or torchaudio's GPU mel spectrogram, it can run there too. |
+| 2.2.x | 12.1 | **128 GPUs**H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000 | 
+
+```
+gpus_minimum_capability = 7.5
+gpus_maximum_capability = 9.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: On compute capability 6.0 (P100), everything we tested worked except torch.compile. Those GPUs are left out of the lines above. If your code doesn't use torch.compile, it can run there too. |
+| 11.8 | **128 GPUs**H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000 | 
+
+```
+gpus_minimum_capability = 7.5
+gpus_maximum_capability = 9.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: On compute capability 6.0 (P100), everything we tested worked except torch.compile. Those GPUs are left out of the lines above. If your code doesn't use torch.compile, it can run there too.Note: On compute capability 12.0 (RTX PRO 6000 Blackwell Server Edition), everything we tested worked except torch.compile and torchaudio's GPU mel spectrogram. Those GPUs are left out of the lines above. If your code doesn't use torch.compile or torchaudio's GPU mel spectrogram, it can run there too. |
+| 2.1.x | 12.1 | **128 GPUs**H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000 | 
+
+```
+gpus_minimum_capability = 7.5
+gpus_maximum_capability = 9.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: On compute capability 6.0 (P100), everything we tested worked except torch.compile. Those GPUs are left out of the lines above. If your code doesn't use torch.compile, it can run there too. |
+| 11.8 | **128 GPUs**H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000 | 
+
+```
+gpus_minimum_capability = 7.5
+gpus_maximum_capability = 9.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: On compute capability 6.0 (P100), everything we tested worked except torch.compile. Those GPUs are left out of the lines above. If your code doesn't use torch.compile, it can run there too.Note: On compute capability 12.0 (RTX PRO 6000 Blackwell Server Edition), everything we tested worked except torch.compile and torchaudio's GPU mel spectrogram. Those GPUs are left out of the lines above. If your code doesn't use torch.compile or torchaudio's GPU mel spectrogram, it can run there too. |
+| 2.0.x | 11.7 | **87 GPUs**H200, H100, A100, RTX 2080 Ti, RTX 8000 | 
+
+```
+gpus_minimum_capability = 7.5
+gpus_maximum_capability = 9.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: On compute capability 6.0 (P100), everything we tested worked except torch.compile and torchvision's GPU transforms. Those GPUs are left out of the lines above. If your code doesn't use torch.compile or torchvision's GPU transforms, it can run there too.Note: On compute capability 8.9 (L40, L40S), everything we tested worked except torchaudio's GPU mel spectrogram and torchvision's GPU transforms. The lines above include those GPUs. If your code uses torchaudio's GPU mel spectrogram or torchvision's GPU transforms, also add: requirements = (GPUs\_Capability != 8.9)Note: On compute capability 12.0 (RTX PRO 6000 Blackwell Server Edition), everything we tested worked except torch.compile and torchvision's GPU transforms. Those GPUs are left out of the lines above. If your code doesn't use torch.compile or torchvision's GPU transforms, it can run there too.Note: This build has no native code for compute capability 9.0 (H100, H200). It still works there, but compiles its GPU code every time it starts, which took 35-36 minutes per job in our tests. A newer version avoids the delay. |
+| 1.13.x | 11.6 | **144 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: Needs one extra step: PyTorch 1.13 doesn't see the GPU when CUDA\_VISIBLE\_DEVICES lists GPU IDs (GPU-...), which is how HTCondor sets it ([https://github.com/pytorch/pytorch/issues/90543](https://github.com/pytorch/pytorch/issues/90543)). Our tests passed after converting the IDs to numbers before importing torch: look up each listed GPU's index with NVIDIA's NVML library (libnvidia-ml, through ctypes or the pynvml package; containers often lack nvidia-smi), then set CUDA\_DEVICE\_ORDER=PCI\_BUS\_ID and CUDA\_VISIBLE\_DEVICES to those indices. PyTorch 1.12 and 2.0+ don't need it.Note: This build has no native code for compute capability 9.0 and 12.0 (H200, RTX PRO 6000 Blackwell Server Edition). It still works there, but compiles its GPU code every time it starts, which took 27-36 minutes per job in our tests. A newer version avoids the delay. |
+| 1.12.x | 11.3 | **144 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: This build has no native code for compute capability 9.0 and 12.0 (H100, H200, RTX PRO 6000 Blackwell Server Edition). It still works there, but compiles its GPU code every time it starts, which took 29-32 minutes per job in our tests. A newer version avoids the delay. |
+| 1.11.x | 11.3 | **90 GPUs**L40S, L40, A100, RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 8.9
+gpus_minimum_runtime = 12.4
+```
+
+ |
+| 1.10.x | 11.3 | **90 GPUs**L40S, L40, A100, RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 8.9
+gpus_minimum_runtime = 12.4
+```
+
+ |
+| 1.9.x | 11.1 | **144 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: This build has no native code for compute capability 9.0 and 12.0 (H100, H200, RTX PRO 6000 Blackwell Server Edition). It still works there, but compiles its GPU code every time it starts, which took 43-47 minutes per job in our tests. A newer version avoids the delay. |
+| 1.8.x | 11.1 | **144 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: This build has no native code for compute capability 9.0 and 12.0 (H100, H200, RTX PRO 6000 Blackwell Server Edition). It still works there, but compiles its GPU code every time it starts, which took 37-43 minutes per job in our tests. A newer version avoids the delay. |
+| 10.2 | **19 GPUs**RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 7.5
+gpus_minimum_runtime = 12.4
+```
+
+ |
+| 1.7.x | 11.0 | **90 GPUs**L40S, L40, A100, RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 8.9
+gpus_minimum_runtime = 12.4
+```
+
+ |
+| 1.6.x | 10.1 | **19 GPUs**RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 7.5
+gpus_minimum_runtime = 12.4
+```
+
+ |
+| 1.5.x | 10.1 | **19 GPUs**RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 7.5
+gpus_minimum_runtime = 12.4
+```
+
+ |
+| 1.1.x | 10.0 | **19 GPUs**RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 7.5
+gpus_minimum_runtime = 12.4
+```
+
+ |
+| 1.0.x | 10.0 | **19 GPUs**RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 7.5
+gpus_minimum_runtime = 12.4
+```
+
+ |
+| 0.4.x | 9 | **19 GPUs**RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 7.5
+gpus_minimum_runtime = 12.4
+```
+
+ |
+
+## 
+
+| Version | CUDA toolkit | GPUs it runs on | Submit file lines |
+| --- | --- | --- | --- |
+| 2.21.x | 12.5.1 | **140 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000 | 
+```
+gpus_minimum_capability = 7.5
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 12.4
+```
+
+ |
+| 2.20.x | 12.5.1 | **128 GPUs**H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000 | 
+
+```
+gpus_minimum_capability = 7.5
+gpus_maximum_capability = 9.0
+gpus_minimum_runtime = 12.4
+```
+
+ |
+| 2.19.x | 12.5.1 | **132 GPUs**H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 9.0
+gpus_minimum_runtime = 12.4
+```
+
+ |
+| 2.18.x | 12.5.1 | **132 GPUs**H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 9.0
+gpus_minimum_runtime = 12.4
+```
+
+ |
+| 2.17.x | 12.3 | **132 GPUs**H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 9.0
+gpus_minimum_runtime = 12.4
+```
+
+ |
+| 2.16.x | 12.3 | **132 GPUs**H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 9.0
+gpus_minimum_runtime = 12.4
+```
+
+ |
+| 2.15.x | 12.2 | **144 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: This build has no native code for compute capability 12.0 (RTX PRO 6000 Blackwell Server Edition). It still works there, but compiles its GPU code every time it starts, which took about 2 minutes per job in our tests. A newer version avoids the delay. |
+| 2.14.x | 11.8 | **144 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: This build has no native code for compute capability 12.0 (RTX PRO 6000 Blackwell Server Edition). It still works there, but compiles its GPU code every time it starts, which took about 3 minutes per job in our tests. A newer version avoids the delay. |
+| 2.13.x | 11.8 | **144 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: This build has no native code for compute capability 12.0 (RTX PRO 6000 Blackwell Server Edition). It still works there, but compiles its GPU code every time it starts, which took about 3 minutes per job in our tests. A newer version avoids the delay. |
+| 2.12.x | 11.8 | **144 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: This build has no native code for compute capability 12.0 (RTX PRO 6000 Blackwell Server Edition). It still works there, but compiles its GPU code every time it starts, which took about 3 minutes per job in our tests. A newer version avoids the delay. |
+| 2.11.x | 11.2 | **144 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 12.4
+```
+
+ |
+| 2.10.x | 11.2 | **144 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: This build has no native code for compute capability 9.0 and 12.0 (H200, RTX PRO 6000 Blackwell Server Edition). It still works there, but compiles its GPU code every time it starts, which took 19-22 minutes per job in our tests. A newer version avoids the delay. |
+| 2.9.x | 11.2 | **144 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: This build has no native code for compute capability 9.0 and 12.0 (H200, RTX PRO 6000 Blackwell Server Edition). It still works there, but compiles its GPU code every time it starts, which took 18-21 minutes per job in our tests. A newer version avoids the delay. |
+| 2.8.x | 11.2 | **144 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: This build has no native code for compute capability 9.0 and 12.0 (H200, RTX PRO 6000 Blackwell Server Edition). It still works there, but compiles its GPU code every time it starts, which took 18-21 minutes per job in our tests. A newer version avoids the delay. |
+| 2.7.x | 11.2 | **144 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: This build has no native code for compute capability 9.0 and 12.0 (H200, RTX PRO 6000 Blackwell Server Edition). It still works there, but compiles its GPU code every time it starts, which took 18-21 minutes per job in our tests. A newer version avoids the delay. |
+| 2.6.x | 11.2 | **144 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: This build has no native code for compute capability 9.0 and 12.0 (H200, RTX PRO 6000 Blackwell Server Edition). It still works there, but compiles its GPU code every time it starts, which took 17-20 minutes per job in our tests. A newer version avoids the delay. |
+| 2.5.x | 11.2 | **144 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: This build has no native code for compute capability 9.0 and 12.0 (H200, RTX PRO 6000 Blackwell Server Edition). It still works there, but compiles its GPU code every time it starts, which took 18-20 minutes per job in our tests. A newer version avoids the delay. |
+| 2.4.x | 11.0 | **144 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: This build has no native code for compute capability 9.0 and 12.0 (H200, RTX PRO 6000 Blackwell Server Edition). It still works there, but compiles its GPU code every time it starts, which took 23-27 minutes per job in our tests. A newer version avoids the delay. |
+| 2.3.x | 10.1 | **19 GPUs**RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 7.5
+gpus_minimum_runtime = 12.4
+```
+
+ |
+| 2.2.x | 10.1 | **144 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: This build has no native code for compute capability 8.0, 8.9, 9.0 and 12.0 (H200, L40, L40S, RTX PRO 6000 Blackwell Server Edition). It still works there, but compiles its GPU code every time it starts, which took 19-26 minutes per job in our tests. A newer version avoids the delay. |
+| 2.1.x | 10.1 | **144 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: This build has no native code for compute capability 8.0, 8.9, 9.0 and 12.0 (H200, L40, L40S, RTX PRO 6000 Blackwell Server Edition). It still works there, but compiles its GPU code every time it starts, which took 22-30 minutes per job in our tests. A newer version avoids the delay. |
+| 2.0.x | 10.0 | **19 GPUs**RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 7.5
+gpus_minimum_runtime = 12.4
+```
+
+ |
+| 1.15.x | 10.0 | **19 GPUs**RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 7.5
+gpus_minimum_runtime = 12.4
+```
+
+ |
+| 1.14.x | 10.0 | **19 GPUs**RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 7.5
+gpus_minimum_runtime = 12.4
+```
+
+ |
+| 1.13.x | 10.0 | **19 GPUs**RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 7.5
+gpus_minimum_runtime = 12.4
+```
+
+ |
+| 1.12.x | 9.0 | **4 GPUs**P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 6.0
+gpus_minimum_runtime = 12.8
+```
+
+Note: Don't use the official 1.12.3 image; it doesn't work. These results come from an image built from tensorflow/tensorflow:1.12.0-gpu-py3 with pip install tensorflow-gpu==1.12.3. Build one the same way for your own jobs. |
+| 1.11.x | 9.0 | **4 GPUs**P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 6.0
+gpus_minimum_runtime = 12.8
+```
+
+ |
+| 1.10.x | 9.0 | **19 GPUs**RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 7.5
+gpus_minimum_runtime = 12.4
+```
+
+ |
+| 1.9.x | 9.0 | **19 GPUs**RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 7.5
+gpus_minimum_runtime = 12.4
+```
+
+ |
+| 1.8.x | 9.0 | **19 GPUs**RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 7.5
+gpus_minimum_runtime = 12.4
+```
+
+ |
+| 1.7.x | 9.0 | **19 GPUs**RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 7.5
+gpus_minimum_runtime = 12.4
+```
+
+Note: Don't use the official 1.7.1 image; it doesn't work. These results come from an image built from tensorflow/tensorflow:1.6.0-gpu-py3 with pip install tensorflow-gpu==1.7.1. Build one the same way for your own jobs. |
+| 1.6.x | 9.0 | **19 GPUs**RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 7.5
+gpus_minimum_runtime = 12.4
+```
+
+Note: This build has no native code for compute capability 7.5 (RTX 2080 Ti). It still works there, but compiles its GPU code every time it starts, which took 3-4 minutes per job in our tests. A newer version avoids the delay. |
+| 1.5.x | 9.0 | **19 GPUs**RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 7.5
+gpus_minimum_runtime = 12.4
+```
+
+Note: Don't use the official 1.5.1 image; it doesn't work. These results come from an image built from tensorflow/tensorflow:1.6.0-gpu-py3 with pip install tensorflow-gpu==1.5.1. Build one the same way for your own jobs. |
+| 1.4.x | 8.0 | **144 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: This build has no native code for compute capability 6.0, 7.5, 8.0, 8.9, 9.0 and 12.0 (H200, L40S, P100, RTX 2080 Ti, RTX PRO 6000 Blackwell Server Edition). It still works there, but compiles its GPU code every time it starts, which took 3-9 minutes per job in our tests. A newer version avoids the delay. |
+| 1.3.x | 8.0 | **144 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: This build has no native code for compute capability 7.5, 8.0, 8.9, 9.0 and 12.0 (H200, L40, L40S, RTX 2080 Ti, RTX PRO 6000 Blackwell Server Edition). It still works there, but compiles its GPU code every time it starts, which took 5-8 minutes per job in our tests. A newer version avoids the delay. |
+| 1.2.x | 8.0 | **144 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: This build has no native code for compute capability 6.0, 7.5, 8.0, 8.9, 9.0 and 12.0 (H200, L40S, P100, RTX 2080 Ti, RTX PRO 6000 Blackwell Server Edition). It still works there, but compiles its GPU code every time it starts, which took 2-7 minutes per job in our tests. A newer version avoids the delay. |
+| 1.1.x | 8.0 | **144 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: This build has no native code for compute capability 6.0, 7.5, 8.0, 8.9, 9.0 and 12.0 (H200, L40, L40S, P100, RTX 2080 Ti, RTX PRO 6000 Blackwell Server Edition). It still works there, but compiles its GPU code every time it starts, which took 3-7 minutes per job in our tests. A newer version avoids the delay. |
+| 1.0.x | 8.0 | **144 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: This build has no native code for compute capability 6.0, 7.5, 8.0, 8.9, 9.0 and 12.0 (A100, H200, L40S, P100, RTX 2080 Ti, RTX PRO 6000 Blackwell Server Edition). It still works there, but compiles its GPU code every time it starts, which took 2-7 minutes per job in our tests. A newer version avoids the delay. |
+
+## 
+
+| Version | CUDA toolkit | GPUs it runs on | Submit file lines |
+| --- | --- | --- | --- |
+| 0.12.0 | 13 | **46 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S | 
+```
+gpus_minimum_capability = 8.9
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 13.1
+```
+
+ |
+| 12 | **140 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000 | 
+
+```
+gpus_minimum_capability = 7.5
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: On compute capability 6.0 (P100), everything we tested worked except convolutions. Those GPUs are left out of the lines above. If your code doesn't use convolutions, it can run there too. |
+| 0.11.2 | 13 | **46 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S | 
+
+```
+gpus_minimum_capability = 8.9
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 13.1
+```
+
+ |
+| 12 | **140 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000 | 
+
+```
+gpus_minimum_capability = 7.5
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: On compute capability 6.0 (P100), everything we tested worked except convolutions. Those GPUs are left out of the lines above. If your code doesn't use convolutions, it can run there too. |
+| 0.10.2 | 13 | **46 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S | 
+
+```
+gpus_minimum_capability = 8.9
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 13.1
+```
+
+ |
+| 12 | **140 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000 | 
+
+```
+gpus_minimum_capability = 7.5
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: On compute capability 6.0 (P100), everything we tested worked except convolutions. Those GPUs are left out of the lines above. If your code doesn't use convolutions, it can run there too. |
+| 0.9.2 | 13 | **46 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S | 
+
+```
+gpus_minimum_capability = 8.9
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 13.1
+```
+
+ |
+| 12 | **140 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000 | 
+
+```
+gpus_minimum_capability = 7.5
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: On compute capability 6.0 (P100), everything we tested worked except convolutions. Those GPUs are left out of the lines above. If your code doesn't use convolutions, it can run there too. |
+| 0.8.3 | 13 | **46 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S | 
+
+```
+gpus_minimum_capability = 8.9
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 13.1
+```
+
+ |
+| 12 | **140 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000 | 
+
+```
+gpus_minimum_capability = 7.5
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: On compute capability 6.0 (P100), everything we tested worked except convolutions. Those GPUs are left out of the lines above. If your code doesn't use convolutions, it can run there too. |
+| 0.7.2 | 13 | **46 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S | 
+
+```
+gpus_minimum_capability = 8.9
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 13.1
+```
+
+ |
+| 12 | **140 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000 | 
+
+```
+gpus_minimum_capability = 7.5
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: On compute capability 6.0 (P100), everything we tested worked except convolutions. Those GPUs are left out of the lines above. If your code doesn't use convolutions, it can run there too. |
+| 0.6.2 | 12 | **144 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 12.4
+```
+
+ |
+| 0.5.3 | 12 | **144 GPUs**RTX PRO 6000 Blackwell Server Edition, H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 12.0
+gpus_minimum_runtime = 12.4
+```
+
+ |
+| 0.4.38 | 12 | **132 GPUs**H200, L40S, L40, H100, A100, RTX 2080 Ti, RTX 8000, P100 | 
+
+```
+gpus_minimum_capability = 6.0
+gpus_maximum_capability = 9.0
+gpus_minimum_runtime = 12.4
+```
+
+Note: On Blackwell (compute capability 12.0, RTX PRO 6000) this version failed in our tests only because the CUDA compiler (ptxas) installed with it was too old for that GPU. With a newer one every test passed: also install nvidia-cuda-nvcc-cu12>=12.8 (pip install "nvidia-cuda-nvcc-cu12>=12.8"). Our builds use packages from when this JAX was released, so a fresh install may already have it. |
+
+---
+
+Source: https://chtc.cs.wisc.edu/uw-research-computing/gpu-jobs/more-gpus/
+
+# Get More GPUs
+
+Beyond the open capacity at CHTC, your jobs can run on many more GPUs with only small modifications to your submit file and workflow. Jobs on these GPUs can be interrupted when their owners want to use them again, so are best suited for jobs that run in under 4-6 hours (or [checkpoint](https://chtc.cs.wisc.edu/uw-research-computing/checkpointing/) that often!).
+
+All GPU jobs need `request_gpus` in their submit file, even if they are not using CHTC open capacity.
+
+## Research-group GPUs (backfill)
+
+Certain GPU servers in CHTC are prioritized for the research groups that own them, but run other jobs when their owners are not using them. Jobs running on these servers can be interrupted, so do not have a guaranteed 72 hour runtime. Your job will receive a SIGTERM signal and have 10 minutes to vacate before being killed. This means you should implement checkpointing for any job that runs on this machine. You may also be able to get more than 1 GPU and higher CPU and memory amounts on these machines. Most of these machines have `/staging` mounted, so work with the requirement `HasCHTCStaging == true`.
+
+We recommend that all GPU jobs opt in and that you write your code to make use of these machines from the start as they add a significant amount of capacity. Add this line to your submit file:
+
+```condor
++is_resumable = true
+```
+
+## Campus pools and the OSPool
+
+CHTC is a member of the UW Grid, a campus computing network where groups share computing capacity, including idle GPUs. CHTC is also a member of the [OSG Consortium](https://osg-htc.org/) and can use GPUs in the [OSPool](https://osg-htc.org/about/open_science_pool/). Resources in each of these pools constantly change, but generally can support jobs that require 1 GPU with 20-80 GB of VRAM, 16 GB of memory, 1-16 CPU cores, and 20 GB of input/output per job. The OSPool will also dynamically add GPUs when current GPU jobs slots are near capacity. See [Scale beyond local HTC capacity](https://chtc.cs.wisc.edu/uw-research-computing/scaling-htc/) to find out whether your jobs are good candidates for the UW Grid or the OSPool and learn more about these resources.
+
+**To access campus pools:**
+
+```condor
+want_campus_pools = true
+```
+
+**To access the OSPool:**
+
+```condor
+want_ospool = true
+```
+
+Jobs that run on the OSPool and the UW Grid do not have access to `/staging`, so must transfer data from `/staging` by using an `osdf:///` URL from the `/staging` directory. You can still transfer files from `/home` as you normally would. Additionally, Apptainer is supported across the OSPool and some campus pools, whereas Docker is not. You can convert a Docker container to Apptainer following this [guide](https://chtc.cs.wisc.edu/uw-research-computing/apptainer-build/).
+
+## Available GPUs
+
+To view the researcher-owned GPUs at CHTC and the current snapshot of GPUs that are being used on the OSPool along with CPU cores, VRAM, memory, and disk space, run on your AP:
+
+```
+[bbadger@ap2001]$ gpu-inventory
+```
+
+## Related pages
+
+-   [Checkpoint jobs](https://chtc.cs.wisc.edu/uw-research-computing/checkpointing/)
+-   [Scale beyond local HTC capacity](https://chtc.cs.wisc.edu/uw-research-computing/scaling-htc/)
+
+---
+
+Source: https://chtc.cs.wisc.edu/uw-research-computing/gpu-jobs/interactive/
 
 # Interactive GPU Jobs
 
-### Introduction
+CHTC's HTC system is primarily meant for submitting batches of large workloads. However, a few GPUs are set aside for testing and troubleshooting GPU jobs interactively.
 
-This guide shows you how to run interactive GPU jobs on CHTC's High Throughput Computing (HTC) system.
+## Availability
 
-CHTC's HTC system is primarily meant for submitting batches of large workloads. However, a few resources are set aside for testing and troubleshooting GPU jobs interactively.
+### Open capacity GPUs
 
-### Availability
-
-#### Shared GPUs
-
-We have _dedicated_ slots for interactive jobs on CHTC's shared GPU machines:
+We have _dedicated_ slots for interactive jobs on CHTC's open capacity GPU machines:
 
 | Number of slots | GPU model | Number of GPUs per slot | GPU Memory |
 | --- | --- | --- | --- |
 | 4 | NVIDIA GeForce RTX 2080 Ti | 1 | 10.6 GB |
 | 1 | NVIDIA A100 | 1 | 39.5 GB |
 
-The slots in the table above _only_ run interactive GPU jobs. Interactive GPU jobs can still run on other slots on shared GPU machines (including backfill slots), depending on availability upon submission.
+The slots in the table above _only_ run interactive GPU jobs and are primarily intended for testing and troubleshooting. Interactive GPU jobs can still run on other slots on shared GPU machines (including both open capacity and backfill slots), but will wait in the queue with non-interactive jobs.
 
 **All interactive GPU jobs have a maximum runtime of 4 hours.**
 
-You will not be able to run `condor_ssh_to_job` on noninteractive GPU jobs.
+You will not be able to run `condor_ssh_to_job` on non-interactive GPU jobs, as this option has been disabled on shared GPUs due to misuse. You can still check in on the output of your jobs while they are running by using `condor_tail` (see [here](https://chtc.cs.wisc.edu/uw-research-computing/htc-monitor-jobs/) for more details).
 
-#### Researcher-owned GPUs
+### Researcher-owned GPUs
 
 If you have access to researcher-owned GPU machines, you may submit interactive jobs within those machines' resource limits. `condor_ssh_to_job` is permitted on these machines.
 
-### Submit an interactive GPU job
+## Submit an interactive GPU job
 
 1.  Ensure your resource requirements allow you to match to an interactive GPU slot.
     
@@ -6835,7 +8176,7 @@ If you have access to researcher-owned GPU machines, you may submit interactive 
 4.  When you are done with your interactive session, type `exit` to return back to the Access Point.
     
 
-### More resources
+## More resources
 
 -   [Interactive computing with BadgerCompute](https://badgercompute.wisc.edu)
 
@@ -11029,49 +12370,6 @@ In order to submit jobs to our campus-wide collection of resources, you will nee
     
 
 Still not sure what option is right for you? No worries. This is one of the topics we discuss in our initial consultation. To schedule an initial consultation, fill out our [getting started](https://chtc.cs.wisc.edu/uw-research-computing/get-started/) form.
-
----
-
-Source: https://chtc.cs.wisc.edu/uw-research-computing/gpu-lab/
-
-# Welcome to the CHTC GPU Lab
-
-The CHTC GPU Lab was created by a [UW2020-funded project](https://research.wisc.edu/funding/uw2020/round-5-projects/enabling-graphics-processing-unit-based-data-science/) to expand shared GPU computing infrastructure at UW-Madison. It includes:
-
-![](https://chtc.cs.wisc.edu/uw-research-computing/guide-icons/noun_gpu_2528527.png)
-
-### Hardware
-
-A pool of shared GPU servers managed by CHTC.
-
-![](https://chtc.cs.wisc.edu/uw-research-computing/guide-icons/noun_people_1188645.png)
-
-### Expertise
-
-A community of technical experts.
-
-![](https://chtc.cs.wisc.edu/uw-research-computing/guide-icons/noun_open%20book_1179297.png)
-
-### Documentation
-
-A library of sharable software and documentation.
-
-### Get Involved
-
-If you want to use GPU resources in CHTC for your research:
-
--   Apply for a CHTC account if you do not already have one: [Account Request Page](https://chtc.cs.wisc.edu/uw-research-computing/form/)
--   See what GPUs are available and how to use them in the [GPU jobs guide](https://chtc.cs.wisc.edu/uw-research-computing/gpu-jobs/).
--   See our guide with specific machine learning related tips: [Running Machine Learning Jobs on HTC](https://chtc.cs.wisc.edu/uw-research-computing/machine-learning-htc/)
--   For more extended examples, see the following: [GPU job templates on GitHub](https://github.com/CHTC/templates-GPUs).
-
-The CHTC GPU Lab mailing list is used to announce new GPU hardware availability and GPU-related events, solicit feedback from GPU users, and share best practices for GPU computing in CHTC. Any CHTC user can subscribe to the list by emailing [chtc-gpu-lab+managers@g-groups.wisc.edu](mailto:chtc-gpu-lab+managers@g-groups.wisc.edu) and asking to join. Their subscription request will be reviewed by the list administrators.
-
-> The CHTC GPU Lab is led by Anthony Gitter, Christina Koch, Brian Bockelman, and Miron Livny.
-
-> The original UW2020 project was led by Anthony Gitter, Lauren Michael, Brian Bockelman, and Miron Livny and funded by the Office of the Vice Chancellor for Research and Graduate Education and the Wisconsin Alumni Research Foundation.
-
-For more information about the CHTC GPU Lab project contact [Anthony Gitter](https://www.biostat.wisc.edu/~gitter/index.html).
 
 ---
 
