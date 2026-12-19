@@ -3327,8 +3327,6 @@ Build a container with Conda packages installed inside. Start by reviewing the c
 
 Create your own portable copy of your Conda packages:
 
-> This approach is sensitive to the operating system of the execution point. We recommend building a container instead, but are keeping these instructions as a backup.
-
 [More information](https://chtc.cs.wisc.edu/uw-research-computing/conda-installation/)
 
 ### Quickstart: Java
@@ -3389,14 +3387,6 @@ Build a container with Matlab & toolboxes installed inside. Start by reviewing t
 3.  Use your container in your HTC jobs: [Apptainer](https://chtc.cs.wisc.edu/uw-research-computing/software-overview-htc/#use-an-existing-container) / [Docker](https://chtc.cs.wisc.edu/uw-research-computing/docker-jobs/#use-a-docker-container-in-a-job)
 
 #### Needed submit file option
-
-> **Note**: Because Matlab is a licensed software, you **must** add the following line to your submit file:
-> 
-> ```
-> concurrency_limits = MATLAB:1
-> ```
-> 
-> Failure to do so may cause your or other users' jobs to fail to obtain a license from the license server.
 
 [More information](https://chtc.cs.wisc.edu/uw-research-computing/matlab-jobs/)
 
@@ -11660,8 +11650,6 @@ Build a container with Conda packages installed inside. Start by reviewing the c
 
 Create your own portable copy of your Conda packages:
 
-> This approach is sensitive to the operating system of the execution point. We recommend building a container instead, but are keeping these instructions as a backup.
-
 #### Executable
 
 If you are planning to execute a python `.py` script using your Miniconda container, you can follow the instructions in the [Python guide](https://chtc.cs.wisc.edu/uw-research-computing/python-jobs/#executable).
@@ -11676,7 +11664,7 @@ Otherwise, you can use a bash `.sh` script as the submit file `executable`:
 <your commands go here>
 ```
 
-where the contents of the file are the commands that you want to execute using your conda environment. You do not and should not try to activate the conda environment in the executable if you are using a container.
+where the contents of the file are the commands that you want to execute using your conda environment.
 
 #### Specifying Exact Dependency Versions
 
@@ -11731,8 +11719,6 @@ On the submit server, download the latest Linux [miniconda installer](https://do
 
 Accept the license agreement and default options. At the end, you can choose whether or not to "initialize Miniconda3 by running conda init?" We recommend that you enter "yes". Once you've completed the installer, you'll be prompted to restart your terminal. Log out and log back in, and conda will be ready to use to set up your software.
 
-> If you choose "no" you'll want to save the `eval` command shown by the installer so that you can reactivate the Miniconda installation when needed in the future.
-
 #### 2\. Create a conda "environment" with your software
 
 > (If you are using an `environment.yml` file as described [later](#specifying-exact-dependency-versions), you should instead create the environment from your `environment.yml` file. If you don’t have an `environment.yml` file to work with, follow the install instructions in this section. We recommend switching to the `environment.yml` method of creating environments once you understand the "manual" method presented here.)
@@ -11776,10 +11762,6 @@ For example, if you wanted to create an installation with `pandas` and `matplotl
 (base)[alice@submit]$ 
 ```
 
-> #### More about Miniconda
-> 
-> See the [official conda documentation](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html) for more information on creating and managing environments with `conda`.
-
 #### 3\. Create Software Package
 
 Make sure that your job's Miniconda environment is created, but deactivated, so that you're in the "base" Miniconda environment:
@@ -11808,7 +11790,7 @@ When this step finishes, you should see a file in your current directory named `
 
 #### 4\. Check Size of Conda Environment Tar Archive
 
-The tar archive, `env-name.tar.gz`, created in the previous step will be used as input for subsequent job submission. As with all job input files, you should check the size of this Conda environment file. **If >100MB in size, you should NOT transfer the tar ball using `transfer_input_files`**. Instead, you should plan to use either CHTC's web proxy, SQUID or large data filesystem Staging. Please contact a research computing facilitators at [chtc@cs.wisc.edu](mailto:chtc@cs.wisc.edu) to determine the best option for your jobs.
+The tar archive, `env-name.tar.gz`, created in the previous step will be used as input for subsequent job submission. As with all job input files, you should check the size of this Conda environment file.
 
 More information is available at [File Availability with Squid Web Proxy](https://chtc.cs.wisc.edu/uw-research-computing/htc-job-file-transfer/) and [Managing Large Data in HTC Jobs](https://chtc.cs.wisc.edu/uw-research-computing/file-avail-largedata/).
 
@@ -12769,7 +12751,7 @@ To use Java on the HTC system, we recommend that you use the Java Development Ki
 
 To obtain your copy of the Java Development Kit (JDK), go to [https://jdk.java.net/](https://jdk.java.net/). Click the link for the JDK that is "Ready for use". There will be a download link "tar.gz" under the "Builds" section for "Linux/x64". You can then either (a) right-click the download link and copy the link address, sign in to the submit server, and use the `wget` command with that link, or (b) click the link to download to your computer, then manually upload the file from your computer to the submit server.
 
-The example above uses file names for JDK 22 as of 2024-04. Be sure to change the file names for the version that you actually use. We recommend that you test and explore your setup using an [interactive job](https://chtc.cs.wisc.edu/uw-research-computing/inter-submit/).
+We recommend that you test and explore your setup using an [interactive job](https://chtc.cs.wisc.edu/uw-research-computing/inter-submit/).
 
 ### Executable
 
@@ -12814,8 +12796,6 @@ Use a portable copy of Julia and create your own portable copy of your Julia pac
 > This approach may be sensitive to the operating system of the execution point. We recommend building a container instead, but are keeping these instructions as a backup.
 
 ### More information
-
-No CHTC machine has Julia pre-installed, so you **must** configure a portable copy of Julia to work on the HTC system. Using a container as described above is the easiest way to accomplish this.
 
 ##### Executable
 
@@ -13112,14 +13092,6 @@ Build a container with Matlab & toolboxes installed inside. Start by reviewing t
 
 #### Needed submit file option
 
-> **Note**: Because Matlab is a licensed software, you **must** add the following line to your submit file:
-> 
-> ```
-> concurrency_limits = MATLAB:1
-> ```
-> 
-> Failure to do so may cause your or other users' jobs to fail to obtain a license from the license server.
-
 ### More information
 
 CHTC has a site license for Matlab that allows for up to 10,000 jobs to run at any given time across _all CHTC users_. Hence the requirement for adding the line `concurrency_limits = MATLAB:1` to your submit files, so that HTCondor can keep track of which jobs are using or will use a license.
@@ -13260,8 +13232,6 @@ If you need a specific version of Python 3 or would like to install your own pac
 
 The example recipes provided above for building your own container are intended for python packages that can be installed using `python3 -m pip install`. Additional software can be installed when building your own container.
 
-For packages that need to be installed with `conda install`, see the guide on [Conda](https://chtc.cs.wisc.edu/uw-research-computing/software-overview-htc/#quickstart).
-
 #### Executable
 
 When using a container, you can use a python `.py` script as the submit file `executable`, provided that the first line (the "shebang") in the `.py` file is
@@ -13279,8 +13249,6 @@ Alternatively, you can use a bash `.sh` script as the submit file `executable`, 
 
 python3 my-script.py
 ```
-
-In this case, remember to include your `.py` file in the `transfer_input_files` line of your submit file.
 
 ---
 
@@ -13339,8 +13307,6 @@ Use an existing container with a base installation of R:
 2.  Use the container in your HTC jobs: [Apptainer](https://chtc.cs.wisc.edu/uw-research-computing/software-overview-htc/#use-an-existing-container) / [Docker](https://chtc.cs.wisc.edu/uw-research-computing/docker-jobs/#use-a-docker-container-in-a-job)
 
 ### More information
-
-No CHTC machine has R pre-installed, so you **must** configure a portable copy of R to work on the HTC system. Using a container as described above is the easiest way to accomplish this.
 
 #### Executable
 
