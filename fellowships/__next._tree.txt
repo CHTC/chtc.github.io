@@ -4,5 +4,5 @@
 :HL["/_next/static/media/e893b711ebbb9d21-s.p.2wtwxxzhmcfxs.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":"fellowships","h":96,"c":"$Q3"}]]
-1:[["children",{"s":"(team)","h":96,"c":"$Q2"}]]
-0:{"b":"HWd8Oe2f2GShpXWwoZSHw","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+1:[["children",{"s":"(team)","h":64,"c":"$Q2"}]]
+0:{"b":"DmCwD8QBJX0uIeCeE3ZOZ","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
