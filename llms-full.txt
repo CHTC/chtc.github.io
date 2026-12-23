@@ -4715,7 +4715,7 @@ An image supported by a group will be continuously updated and the versions will
 
 ### Build your own Docker container image
 
-You can also build your own Docker container image and upload it to DockerHub. See [this link to our guide on building containers](https://chtc.cs.wisc.edu/uw-research-computing/docker-build/) or the [Docker documentation](https://docs.docker.com/engine/getstarted/) for more information.
+You can also build your own Docker container image and upload it to DockerHub. See [this link to our guide on building containers](https://chtc.cs.wisc.edu/uw-research-computing/docker-build/) or the [Docker documentation](https://docs.docker.com/learn/paths/get-started-with-docker-containers/) for more information.
 
 ### Testing Docker containers
 
